@@ -2,9 +2,12 @@ import { useState } from "react";
 import MikoFace from "./components/MikoFace";
 import "./App.css";
 
+type MikoState = "idle" | "listening" | "thinking" | "speaking";
+
+
 function App() {
-  const [isTalking, setIsTalking] = useState(false);
-  const [isListening, setIsListening] = useState(false);
+  const [mikoState, setMikoState] = useState<MikoState>("idle");
+  
 
   return (
     <main className="app">
@@ -25,41 +28,29 @@ function App() {
         
       </section>
       <section className="robot-section">
-        <MikoFace
-        isTalking={isTalking}
-        isListening={isListening}
-        />
+        <MikoFace state={mikoState} />
 
         <h2 className="robot-name">Miko</h2>
+
         <p className="robot-status">
-          {isTalking
-          ? "Miko is talking..."
-          : isListening
-          ? "Miko is listening..."
-          : "Ready to chat with you"}
-          
+          {mikoState === "idle" && "Ready to chat with you"}
+          {mikoState === "listening" && "Miko is listening..."}
+          {mikoState === "thinking" && "Miko is thinking..."}
+          {mikoState === "speaking" && "Miko is speaking..."}
         </p>
 
         <div className="controls">
           <button
-          onClick={() => {
-            setIsTalking(!isTalking);
-            setIsListening(false);
-
-          }}
+          onClick={() =>
+            setMikoState(
+              mikoState === "listening" ? "idle" : "listening"
+            )
+          }
           >
-            {isTalking ? "Stop Talking" : "Talk"}
-          </button>
+            {mikoState === "listening" ? "Stop listening" : "Speak"}
 
-          <button
-          onClick={() => {
-            setIsListening(!isListening);
-            setIsTalking(false);
-
-          }}
-          >
-            {isListening ? "Stop Listening" : "Listen"}
           </button>
+        
         </div>
       </section>
       <footer>

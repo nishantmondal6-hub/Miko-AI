@@ -1,22 +1,17 @@
 import "./MikoFace.css";
 
+type MikoState = "idle" | "listening" | "thinking" | "speaking";
+
 type MikoFaceProps = {
-    isTalking?: boolean;
-    isListening?: boolean;
+    state: MikoState;
 
 };
 
-export default function MikoFace({
-    isTalking = false,
-    isListening = false,
 
-}: MikoFaceProps) {
+export default function MikoFace({ state }: MikoFaceProps) {
     return (
         <div
-        className={`miko-face ${isTalking ? "talking" : ""} ${
-            isListening ? "listening" : ""
-        }`}
-        >
+        className={`miko-face ${state}}`}>
             <div className="miko-head">
                 <div className="miko-screen">
                     <div className="miko-eyes">
@@ -39,6 +34,7 @@ export default function MikoFace({
             <div className="miko-neck" />
             <div className="miko-core">M</div>
         </div>
-        
 
-)}
+    ); 
+
+}

@@ -1,4 +1,4 @@
-.miko {
+.miko-face {
     position: relative;
     width: 280px;
     height: 340px;
@@ -21,6 +21,8 @@
     justify-content: center;
     gap: 20px;
     box-shadow: inset 0 0 20px #102c75;
+    transition: box-shadow 0.4s ease;
+
 
 }
 
@@ -74,7 +76,7 @@
 
 }
 
-.miko.talking .miko-mouth {
+.miko-face.talking .miko-mouth {
     width: 25px;
     height: 22px;
     border-radius: 45%;
@@ -82,7 +84,7 @@
 
 }
 
- .miko.listening .miko-head {
+ .miko-face.listening .miko-head {
     box-shadow:
     0 0 35px #00eaff,
     0 0 80px #00d9ff99;
@@ -145,6 +147,28 @@
 
  }
 
+ .miko-face.thinking .miko-head {
+   box-shadow:
+   0 0 25px #9b6bff,
+   0 0 60px #8b5cf688,
+   inset 0 0 20px #102c75;
+   animation: thinkingGlow 1.8s ease-in-out infinite alternate;
+
+ }
+.miko-face.thinking .miko-pupil{
+   animation: thinkingEyes1.5s ease-in-out infinite alternate;
+}
+
+.miko-face.thinking .miko-mouth {
+   width: 18px;
+   height: 5px;
+   border-radius: 50%;
+   animation: thninkingMouth 1.5s ease-in-out infinite;
+
+}
+
+
+
  @keyframes mikoFloat {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-12px); }
@@ -158,7 +182,7 @@
 
  @keyframes mikoLook {
     0%, 100% { transform: translateX(0); }
-    25% { transform: translateY(-5px); }
+    25% { transform: translateX(-5px); }
     75% { transform: translateX(5px); }
  }
 
