@@ -6,7 +6,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    animation: mikoFloat 3s ease-in-out infinite; 
+    animation: mikoFloat 3s ease-in-out infinite,
+               mikoMaterialize 1.5s ease-out-both;
+               
 }
 
 .miko-head {
@@ -71,6 +73,8 @@
     box-shadow: 0 0 18px #00d9ff;
     animation: mikoBlink 4s infinite;
     overflow: hidden;
+    transform-origin: center;
+
 
 }
 
@@ -92,8 +96,63 @@
     border-radius: 50%;
     background: #00d9ff;
     box-shadow: 0 0 12px #00d9ff;
-    transition: all 0.15s ease;
+    transition:
+    width 0.4s ease,
+    height 0.4s ease,
+    border-radius 0.4s ease,
+    transform 0.4s ease;
 
+
+}
+
+.miko-face.waking-up .miko-eye {
+   animation: mikoWakeEyes 1.8s ease-in-out forwards;
+
+}
+
+.miko-face.waking-up .miko-head {
+   animation: mikoWakeGlow 1.8s ease-in-out forwards;
+
+}
+
+@keyframes mikoWakeEyes {
+   0%, 25% {
+      transform: scaleY(0.05);
+
+   }
+
+   65% {
+      transform: scaleY(1.15);
+
+   }
+
+   100% {
+      transform: scaleY(1);
+
+   }
+
+}
+
+@keyframes mikoWakeGlow {
+   0% {
+      box-shadow: inset 0 0 20px #102c75;
+     
+      
+   }
+
+   60% {
+      box-shadow:
+      0 0 35px #00eaff,
+      0 0 65px #00d9ff99,
+      inset 0 0 25px #102c75;
+
+
+   }
+
+   100% {
+      box-shadow: inset 0 0 20px #102c75;
+   
+   }
 }
 
 .miko-face.speaking .miko-mouth {
@@ -178,15 +237,65 @@
    animation: thinkingGlow 1.8s ease-in-out infinite alternate;
 
  }
-.miko-face.thinking .miko-pupil{
-   animation: thinkingEyes 1.5s ease-in-out infinite alternate;
-}
 
 .miko-face.thinking .miko-mouth {
    width: 18px;
    height: 5px;
    border-radius: 50%;
-   animation: thninkingMouth 1.5s ease-in-out infinite;
+   animation: thinkingMouth 1.5s ease-in-out infinite;
+
+}
+
+.miko-face.mood-happy .miko-eye { 
+   box-shadow: 0 0 25px #00ffae;
+
+}
+
+
+.miko-face.mood-sleepy .miko-eye {
+   transform: scaleY(0.35);
+   animation: none;
+   opacity: 0.75;
+
+}
+
+.miko-face.mood-sleepy .miko-mouth {
+   width: 20px;
+   height: 5px;
+   border-radius: 50%;
+
+}
+
+.miko-face.mood-happy .miko-mouth {
+   width: 38px;
+   height: 13px;
+   border-radius: 0 0 50% 50%;
+
+}
+
+
+.miko-face.mood-curious .miko-mouth {
+   width: 18px;
+   height: 7px;
+   border-radius: 50%;
+   transform: rotate(-12deg);
+
+
+
+}
+
+.miko-face.mood-surprised .miko-eye {
+   transform: scale(1.2);
+   animation: none;
+   box-shadow: 0 0 28px #ffffff;
+
+}
+
+.miko-face.mood-surprised .miko-mouth {
+   width: 13px;
+   height: 19px;
+   border-radius: 50%;
+
 
 }
 
@@ -199,9 +308,20 @@
  }
 
  @keyframes mikoBlink {
-    0%, 44%, 48%, 100% { transform: scaleY(1); }
-    46% { transform: scaleY(0.08); }
+    0%, 44%, 48%, 100% {
+      transform: scalY(1);
 
+    }
+
+    46% {
+      transform: scaleY(0.08);
+
+    }
+
+    47% {
+      transform: scaleY(0.35);
+
+    }
  }
 
  @keyframes mikoTalk {
@@ -226,6 +346,20 @@
    0%, 100% { transfrom: scaleX(1); }
    50% { transform: scaleX(0.7); }
 
+ }
+
+ @keyframes mikoMaterialize {
+   0% {
+      opacity: 0;
+      filter: blur(15px) brightness(2);
+
+   }
+
+   60% {
+      opacity: 0.7,;
+      filter: blur(0) brightness(1);
+
+   }
  }
 
  

@@ -1,21 +1,37 @@
 import "./MikoFace.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { MouseEvent } from "react";
 
 
 
 
 type MikoState = "idle" | "listening" | "thinking" | "speaking";
+type MikoMood = "idle" | "happy" | "curious" | "sleepy" |"surprised";
+
+
 
 type MikoFaceProps = {
     state: MikoState;
+    mood?: MikoMood;
 
 };
 
 
-export default function MikoFace({ state }: MikoFaceProps) {
+export default function MikoFace({ state, mood = "idle" }: MikoFaceProps) {
     const [eyeX, setEyeX] = useState(0);
     const [eyeY, setEyeY] = useState(0);
+    const [isWakingUp, setIsWakingUp] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setIsWakingUp(false);
+
+        }, 1800);
+
+        return () => clearTimeout(timer);
+
+    },[]);
+
 
     const handleMouseMove = (
         event: MouseEvent<HTMLDivElement>
@@ -30,7 +46,6 @@ export default function MikoFace({ state }: MikoFaceProps) {
         setEyeY((y - 0.5) * 10);
 
     };
-
     const resetEyes = () => {
         setEyeX(0);
         setEyeY(0);
@@ -41,7 +56,7 @@ export default function MikoFace({ state }: MikoFaceProps) {
 
     return (
         <div
-        className={`miko-face ${state}`}
+        className={`miko-face ${state} mood-${mood} ${isWakingUp ? "waking-up" : ""}`}
         >
             <div className="miko-head"
             onMouseMove={handleMouseMove}

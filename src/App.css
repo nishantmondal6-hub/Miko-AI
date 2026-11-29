@@ -14,16 +14,14 @@ body {
 
 }
 
-button {
-  font: inherit;
-
-}
 
 .app {
   min-height: 100vh;
   padding: 25px 6%;
   display: flex;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
   background:
   radial-gradient(ellipse at 50% 45%, #182b66 0%, transparent 45%),
@@ -118,30 +116,6 @@ button {
 
 }
 
-.controls {
-  display: flex;
-  gap: 15px;
-  margin-top: 25px;
-
-}
-
-.controls button {
-  min-width: 135px;
-  padding: 13px 22px;
-  border: 1px solid #718bff;
-  border-radius: 30px;
-  background: linear-gradient(135deg, #5540d9, #2478d9);
-  color: white;
-  cursor: pointer;
-  transition: 0.25s ease;
-
-}
-
-.controls button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 22px #547cff88;
-
-}
 
 footer {
   text-align: center;
@@ -160,16 +134,196 @@ footer {
     margin-top: 35px;
   }
 
-  .controls {
-    gap: 10px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+
+}
+
+.speak-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 190px;
+  padding: 16px 28px;
+
+  border: 1px solid #65dfff;
+  border-radius: 50px;
+
+  background: linear-gradient(
+    135deg,
+    #172b64,
+    #254d9c,
+    #4430a0
+  );
+
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+
+  box-shadow:
+  0 0 12px #00d9ff66,
+  0 0 30px #4169e155,
+  inset 0 0 12px #ffffff18;
+
+  animation: floatingButton 3s ease-in-out infinite;
+
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+
+
+}
+
+.speak-button:hover {
+  border-color : #ffffff;
+  box-shadow: 
+  0 0 18px #00d9ff,
+  0 0 45px #ffffff33,
+  inset 0 0 15px #ffffff33;
+
+}
+
+.button-icon {
+  font-size: 19px;
+
+}
+
+@keyframes floatingButton {
+  0%, 100% {
+    transform: translateY(0);
 
   }
+  50% {
+    transform: translateY(-7px);
 
-  .controls button {
-    min-width: 115px;
-    padding: 12px 15px;
+  }
+  
+}
+
+.app::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 120%;
+  height: 65%;
+  left: -10%;
+  bottom: -12%;
+
+  background-image:
+  linear-gradient(#1c8dff35 1px, transparent 1px);
+  linear-gradient(90deg, #1c8dff35 1px, transparent 1px);
+
+  background-size: 55px 55px;
+
+  transform: perspective(450px) rotateX(52deg);
+  transform-origin: bottom center;
+
+  mask-image: linear-gradient(
+    to top,
+    black,
+    transparent 85%
+
+  );
+
+  animation: gridPulse 5s ease-in-out infinite alternate;
+}
+
+.app::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 420px;
+  height: 420px;
+  top: 25%;
+  left: 50%
+
+  transform: translate(-50%);
+
+  background: radial-gradient(
+    circle,
+    #245cff35 0%,
+    #8b5cf625 35%,
+    transparent 70%
+
+  );
+
+  filter: blur(35px);
+  animation: energyPulse 6s ease-in-out infinite alternate;
+
+}
+
+@keyframes gridPulse {
+  from {
+    opacity: 0.35;
+
+  }
+  to {
+    opacity: 0.8;
+
+  }
+}
+
+@keyframes energyPulse {
+  from {
+    opacity: 0.5;
+    scale: 0.9;
+
+  }
+  to {
+    opacity: 1;
+    scale: 1.15;
 
   }
 
 }
 
+.app > * {
+  animation: mikoEntry 1s cubic-bezzier(0.16, 1. 0.3, 1) both;
+ 
+  
+}
+
+.app > .topbar {
+  animation-delay: 0.1s;
+
+}
+
+.app > .welcome {
+  animation-delay: 0.3s;
+
+}
+
+.app > .robot-section {
+  animation-delay: 0.5s;
+
+}
+
+.app > footer {
+  animation-delay: 0.7s;
+
+}
+
+@keyframes mikoEntry {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(8px);
+
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+
+  }
+}

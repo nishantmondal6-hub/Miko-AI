@@ -3,10 +3,12 @@ import MikoFace from "./components/MikoFace";
 import "./App.css";
 
 type MikoState = "idle" | "listening" | "thinking" | "speaking";
-
+type MikoMood = "idle" | "happy" | "curious" | "sleepy" | "surprised";
 
 function App() {
   const [mikoState, setMikoState] = useState<MikoState>("idle");
+  const [mikoMood] = useState<MikoMood>("idle");
+
   
 
   return (
@@ -28,7 +30,7 @@ function App() {
         
       </section>
       <section className="robot-section">
-        <MikoFace state={mikoState} />
+        <MikoFace state={mikoState} mood={mikoMood} />
 
         <h2 className="robot-name">Miko</h2>
 
@@ -36,22 +38,28 @@ function App() {
           {mikoState === "idle" && "Ready to chat with you"}
           {mikoState === "listening" && "Miko is listening..."}
           {mikoState === "thinking" && "Miko is thinking..."}
-          {mikoState === "speaking" && "Miko is speaking..."}
+          {mikoState === "speaking" && "Miko is speaking..." }
+
         </p>
 
         <div className="controls">
-          <button
+          <button 
+          className="speak-button"
           onClick={() =>
             setMikoState(
               mikoState === "listening" ? "idle" : "listening"
+
             )
           }
           >
-            {mikoState === "listening" ? "Stop listening" : "Speak"}
-
+            <span className="button-icon">
+              {mikoState === "listening" ?  "■" : "🎙"}
+            </span>
+            {mikoState === "listening" ? "Stop listening" :"Speak to Miko"}
           </button>
-        
         </div>
+
+        
       </section>
       <footer>
          Made with curiosity ✦
@@ -61,4 +69,3 @@ function App() {
 }
 
 export default App;
-
