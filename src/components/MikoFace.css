@@ -10,16 +10,17 @@
 }
 
 .miko-head {
+
+    position: relative;
     width: 230px;
     height: 175px;
     background: linear-gradient(145deg, #ffffff, #c9d8f5);
+    box-sizing: border-box;
     border: 5px solid #8daaff;
     border-radius: 45% 45% 40% 40%;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
     box-shadow: inset 0 0 20px #102c75;
     transition: box-shadow 0.4s ease;
 
@@ -27,23 +28,40 @@
 }
 
 .miko-screen {
-    width: 100%;
-    height: 100;
+    position: absolute;
+    top: 44px;
+    width: 190px;
+    height: 75px;
+    box-sizing: border-box;
+    flex-shrink: 0;
     background: #05091d;
     border-radius: 38%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 12px;
     box-shadow: inset 0 0 20px #102c75;
 }
 
 .miko-eyes {
     display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 38px;
 
 }
+
+.miko-eye-track {
+   width: 32px;
+   height: 42px;
+   flex: 0 0 32px;
+   transition: transform 0.18s ease-out;
+   will-change: transform;
+
+}
+
+
 
 .miko-eye {
     width: 32px;
@@ -62,7 +80,9 @@
     background: white;
     border-Radius: 50%;
     margin: 8px auto;
-    animation: mikoLook 5s ease-in-out infinite;
+    transition: transform 0.15s ease-out;
+    
+
 
 }
 
@@ -76,7 +96,7 @@
 
 }
 
-.miko-face.talking .miko-mouth {
+.miko-face.speaking .miko-mouth {
     width: 25px;
     height: 22px;
     border-radius: 45%;
@@ -111,15 +131,18 @@
  }
 
  .miko-neck {
+    position: relative;
     width: 135px;
     height: 100px;
+    flex-shrink: 0;
+    margin-top: -8px;
     background: linear-gradient(145deg, #f5f8ff, #9eb5ed);
     border: 4px solid #829eff;
     border-radius: 35% 35% 45% 45%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 025px #527bff88;
+    box-shadow: 0 12px 25px #527bff88;
 
  }
 
@@ -156,7 +179,7 @@
 
  }
 .miko-face.thinking .miko-pupil{
-   animation: thinkingEyes1.5s ease-in-out infinite alternate;
+   animation: thinkingEyes 1.5s ease-in-out infinite alternate;
 }
 
 .miko-face.thinking .miko-mouth {
@@ -169,9 +192,10 @@
 
 
 
+
  @keyframes mikoFloat {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    50% { transform: translateY(-15px); }
  }
 
  @keyframes mikoBlink {
@@ -180,15 +204,27 @@
 
  }
 
- @keyframes mikoLook {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
- }
-
  @keyframes mikoTalk {
     from { transform: scaleY(0.5); }
     to { transform: scaleY(1.5); }
+
+ }
+
+ @keyframes thinkingGlow {
+   from { filter: brightness(1); }
+   to { filter: brightness(1.3); }
+
+ }
+
+ @keyframes thinkingEyes {
+   from { transform: translate(0, 0); }
+   to { transform: translate(3px, -5px); }
+
+ }
+
+ @keyframes thinkingMouth {
+   0%, 100% { transfrom: scaleX(1); }
+   50% { transform: scaleX(0.7); }
 
  }
 
