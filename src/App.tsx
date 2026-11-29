@@ -8,6 +8,21 @@ type MikoMood = "idle" | "happy" | "curious" | "sleepy" | "surprised";
 function App() {
   const [mikoState, setMikoState] = useState<MikoState>("idle");
   const [mikoMood] = useState<MikoMood>("idle");
+  const [message, setMessage] = useState("");
+  const [messages, setMessages] = useState<string[]>([]);
+
+  const handleSendMessage = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const trimmedMessage = message.trim();
+
+    if (!trimmedMessage) return;
+
+    setMessages((prev) => [...prev, trimmedMessage]);
+    setMessage("");
+
+  };
+
 
   
 
@@ -58,6 +73,46 @@ function App() {
             {mikoState === "listening" ? "Stop listening" :"Speak to Miko"}
           </button>
         </div>
+
+        <div className="chat-panel">
+
+          <div className="chat-header">
+            <span className="chat-indicator"></span>
+            MIKO COMMUNICATION INTERFACE
+          </div>
+
+
+          <div className="chat-messages">
+            {messages.length === 0 ? (
+              <p className="chat-placeholder">
+                Your Conversation with Miko will appear here...
+              </p>
+            ) : (
+              messages.map((msg, index) => (
+                <div className="user-message" key={index}>
+                  <span>YOU</span>
+                  <p>{msg}</p>
+                  </div>
+              ))
+            )}
+              </div>
+
+              <form className="chat-input-area" onSubmit={handleSendMessage}>
+                 <input
+                 type="text"
+                 value={message}
+                 onChange={(e) => setMessage(e.target.value)}
+                 placeholder="Type a message to Miko..."
+                 />
+
+                 <button type="submit" className="send-button">
+                  ➤
+                 </button>
+              </form>
+              
+              </div>
+
+
 
         
       </section>
