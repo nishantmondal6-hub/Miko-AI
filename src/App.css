@@ -24,9 +24,10 @@ body {
   isolation: isolate;
   overflow: hidden;
   background:
-  radial-gradient(ellipse at 50% 45%, #182b66 0%, transparent 45%),
-  radial-gradient(ellipse at 85% 10%, #30145c 0%, transparent 35%),
-  #070b1b;
+  radial-gradient(ellipse at 50% 45%, rgba(0, 180, 255, 0.22), transparent 45%),
+  radial-gradient(ellipse at 15% 20%, rgba(0, 217, 255, 0.13), transparent 35%),
+  radial-gradient(ellipse at 85% 10%, rbga(130, 60, 255, 0.2), transparent 35%),
+  linear-gradient(180deg, #080e25, #030611);
 }
 
 .topbar {
@@ -80,10 +81,60 @@ body {
 }
 
 .welcome h2 {
-  font-size: clamp(27px,4vw, 42px);
-  margin-bottom: 10px;
+  position: relative;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff 5%,
+    #8ceaff 35%,
+    #65a5ff 60%,
+    #d6a4ff 85%,
+    #ffffff 100%
+  );
+
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  text-shadow:
+  0 1px 0 #3978c9,
+  0 2px 0 #2455a0,
+  0 4px 0 #172e68,
+  0 8px 18px rbga(0, 190, 255, 0.3),
+  0 0 35px rbga(90, 130, 255, 0.35);
+
+  animation: titleFloat 4s ease-in-out infinte,
+             titleShimmer 7s linear infinite;
 
 }
+
+@keyframes titleFloat {
+  0%, 100% {
+    transform: perspective(700px) rotateX(0deg) translateY(0);
+
+  }
+  50% {
+    transform: perspective(700px) rotateX(5deg) translateY(-4px);
+
+  }
+}
+
+@keyframes titleShimmer {
+  from {
+    background-position: 0% center;
+
+  }
+  to {
+    background-position: 200% center;
+
+  }
+}
+
 
 .welcome > p:last-child {
   color: #aeb9da;
@@ -210,15 +261,15 @@ footer {
 .app::before {
   content: "";
   position: absolute;
-  z-index: -1;
-
+  z-index: 0;
+  
   width: 120%;
   height: 65%;
   left: -10%;
   bottom: -12%;
 
   background-image:
-  linear-gradient(#1c8dff35 1px, transparent 1px);
+  linear-gradient(#1c8dff35 1px, transparent 1px),
   linear-gradient(90deg, #1c8dff35 1px, transparent 1px);
 
   background-size: 55px 55px;
@@ -239,14 +290,14 @@ footer {
 .app::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
 
   width: 420px;
   height: 420px;
   top: 25%;
-  left: 50%
+  left: 50%;
 
-  transform: translate(-50%);
+  transform: translateX(-50%);
 
   background: radial-gradient(
     circle,
@@ -287,6 +338,8 @@ footer {
 }
 
 .app > * {
+  position: relative;
+  z-index: 1;
   animation: mikoEntry 1s cubic-bezzier(0.16, 1. 0.3, 1) both;
  
   
