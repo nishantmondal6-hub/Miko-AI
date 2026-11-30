@@ -74,7 +74,12 @@
     animation: mikoBlink 12s infinite;
     overflow: hidden;
     transform-origin: center;
+    transition: transform 0.08s ease-in-out;
 
+}
+
+.miko-face.blinking .miko-eye {
+   transform: scaleY(0.05);
 
 }
 
@@ -156,12 +161,33 @@
 }
 
 .miko-face.speaking .miko-mouth {
-    width: 25px;
-    height: 22px;
+    width: 24px;
+    height: 18px;
     border-radius: 45%;
-    animation: mikoTalk 0.3s infinite;
+    animation: mikoTalk 0.22s ease-in-out infinite alternate;
+    box-shadow: 0 0 12px #00d9ff,
+                0 0 25px #00d9ff88;
+}
+.miko-face.speaking .miko-head {
+   animation: mikoSpeakingHead 1.4s ease-in-out infinite;
 
 }
+
+@keyframes mikoSpeakingHead {
+   0%, 100% {
+      transform: translateY(0) rotate(0deg);
+
+   }
+
+   50% {
+      transform: translateY(-3px) rotate(1deg);
+
+   }
+
+}
+
+
+
 
  .miko-face.listening .miko-head {
     box-shadow:
@@ -234,9 +260,35 @@
    0 0 25px #9b6bff,
    0 0 60px #8b5cf688,
    inset 0 0 20px #102c75;
-   animation: thinkingGlow 1.8s ease-in-out infinite alternate;
+   animation: thinkingGlow 1.8s ease-in-out infinite alternate,
+              mikoThinkingHead 2.5s ease-in-out infinite;
+
 
  }
+
+.miko-face.thinking .miko-eye-track {
+   animation: mikoThinkingEyes 2s ease-in-out infinite alternate;
+
+}
+
+@keyframes mikoThinkingEyes {
+   0% {
+      transform: translate(0, 0);
+
+   }
+
+   50% {
+      transform: translate(2px, -3px);
+
+   }
+
+   100% {
+      transform: translate(-1px, -4px);
+
+   }
+
+}
+
 
 .miko-face.thinking .miko-mouth {
    width: 18px;
@@ -309,7 +361,7 @@
 
  @keyframes mikoBlink {
     0%, 44%, 48%, 100% {
-      transform: scalY(1);
+      transform: scaleY(1);
 
     }
 
@@ -325,8 +377,23 @@
  }
 
  @keyframes mikoTalk {
-    from { transform: scaleY(0.5); }
-    to { transform: scaleY(1.5); }
+   0% {
+      transform: scaleY(0.25) scaleX(0.85);
+      border-radius: 50%;
+
+   }
+
+   50% {
+      transform: scaleY(1) scaleX(1);
+      border-radius: 40%;
+
+   }
+
+   100% {
+      transform: scaleY(0.45) scaleX(1.1);
+      border-radius: 50%;
+
+   }
 
  }
 
@@ -362,4 +429,39 @@
    }
  }
 
+ .miko-face.thinking ,miko-head {
+   animation: mikoThinkingHead 2.5s ease-in-out infinite;
+
+ }
+
+ @keyframes mikoThinkingHead {
+   0%, 100% {
+      transform: rotate(0deg) translateY(0);
+
+   }
+
+   50% {
+      transform: rotate(-2deg) translate(-3px);
+
+   }
+ }
  
+ .miko-face.listening .miko-eye {
+    animation: mikoListeningPulse 1.8s ease-in-out infinite alternate;
+
+}
+
+@keyframes mikoListeningPulse {
+    from {
+         box-shadow: 0 0 12px #00d9ff;
+         filter: brightness(1);
+    }
+
+    to {
+        box-shadow:
+        0 0 22px #00eaff,
+        0 0 35px #00d9ff88;
+        filter: brightness(1.3);
+    }
+
+}

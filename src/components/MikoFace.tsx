@@ -21,6 +21,9 @@ export default function MikoFace({ state, mood = "idle" }: MikoFaceProps) {
     const [eyeX, setEyeX] = useState(0);
     const [eyeY, setEyeY] = useState(0);
     const [isWakingUp, setIsWakingUp] = useState(true);
+    const [isBlinking, setIsBlinking] = useState(false);
+
+
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -31,6 +34,38 @@ export default function MikoFace({ state, mood = "idle" }: MikoFaceProps) {
         return () => clearTimeout(timer);
 
     },[]);
+
+    useEffect(() => {
+        let blinkTimer: ReturnType<typeof setTimeout>;
+        let openTimer: ReturnType<typeof setTimeout>;
+
+        const scheduleBlink = () => {
+            const delay = 2500 + Math.random() * 3500;
+
+            blinkTimer = setTimeout(() => {
+                setIsBlinking(true);
+
+                openTimer = setTimeout(() => {
+                    setIsBlinking(false);
+                    scheduleBlink();
+                    
+                }, 150);
+
+            }, delay);
+
+
+        };
+        scheduleBlink();
+
+        return () => {
+            clearTimeout(blinkTimer);
+            clearTimeout(openTimer);
+
+        };
+
+    }, []);
+
+
 
 
     const handleMouseMove = (
@@ -56,8 +91,9 @@ export default function MikoFace({ state, mood = "idle" }: MikoFaceProps) {
 
     return (
         <div
-        className={`miko-face ${state} mood-${mood} ${isWakingUp ? "waking-up" : ""}`}
+        className={`miko-face ${state} mood-${mood} ${isWakingUp ? "waking-up" : ""} ${isBlinking ? "blinking" : ""}`}
         >
+
             <div className="miko-head"
             onMouseMove={handleMouseMove}
             onMouseLeave={resetEyes}
@@ -70,17 +106,20 @@ export default function MikoFace({ state, mood = "idle" }: MikoFaceProps) {
                         <div
                         className="miko-eye-track"
                         style={{
-                            transform: `translate(${eyeX}px, ${eyeY}px)`
+                            transform: `translate(${eyeX}px, ${eyeY + (state === "thinking" ? -3 : 0)}px)`
 
                         }}
                         >
 
                         <div className="miko-eye">
                             <div className="miko-pupil"
-                            style={{ transform: `translate(${eyeX * 0.5}px, ${eyeY * 0.5}px)`}}
+                            style={{ transform: `translate(${eyeX * 0.5}px, ${eyeY * 0.5}px)`
+                            }}
                             />
 
+
                         </div>
+
                     
 
                         </div>
@@ -93,16 +132,16 @@ export default function MikoFace({ state, mood = "idle" }: MikoFaceProps) {
                         >                   
                         <div className="miko-eye">
                             <div className="miko-pupil"
-                            style={{ transform: `translate(${eyeX * 0.5}px, ${eyeY * 0.5}px)`}}
-                            >
-                                </div>
-                                </div>                 
+                            style={{ transform: `translate(${eyeX * 0.5}px, ${eyeY * 0.5}px)`
+                    }}
+                    />
+                                            
                         
 
                     </div>
                     </div>
 
-                    
+                    </div>
                             <div className="miko-mouth" />
 
                         </div>
@@ -118,8 +157,8 @@ export default function MikoFace({ state, mood = "idle" }: MikoFaceProps) {
             <div className="miko-neck" >
             <div className="miko-core">M</div>
             </div>
+
+
         </div>
-
-    ); 
-
-}
+        );
+    }
