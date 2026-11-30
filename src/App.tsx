@@ -70,7 +70,7 @@ function App() {
       console.log("Miko reply:", data.reply);
       console.log("Speech supported:", "speechSynthesis" in window);
       console.log("Speech speaking:", window.speechSynthesis.speaking);
-      
+
 
       setMessages((prev) => [
         ...prev,
@@ -84,19 +84,25 @@ function App() {
       utterance.pitch = 1;
       utterance.volume = 1;
 
+
+      utterance.onstart = () => {
+        console.log("MIKO SPEECH STARTED");
+
+      };
+
       utterance.onend = () => {
-        utterance.onend = () => {
-          setMikoState("idle");
-        };
+        console.log("MIKO SPEECH ENDED");
+        setMikoState("idle");
 
-        utterance.onerror = () => {
-          setMikoState("idle");
+      };
 
-        };
-        setMikoState("speaking");
-        window.speechSynthesis.speak(utterance);
+      utterance.onerror = (event) => {
+        console.error("MIKO SPEECH ERROR:", event.error);
+        setMikoState("idle");
+      };
 
-      }
+      console.log("Attempting to start Miko speech...");
+
 
 
 
