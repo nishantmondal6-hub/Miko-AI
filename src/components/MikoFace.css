@@ -71,7 +71,7 @@
     border-radius: 50%;
     background: #00d9ff;
     box-shadow: 0 0 18px #00d9ff;
-    animation: mikoBlink 4s infinite;
+    animation: mikoBlink 12s infinite;
     overflow: hidden;
     transform-origin: center;
 

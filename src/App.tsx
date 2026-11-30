@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import MikoFace from "./components/MikoFace";
 import "./App.css";
 
@@ -10,6 +10,13 @@ function App() {
   const [mikoMood] = useState<MikoMood>("idle");
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<string[]>([]);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+
+  }, [messages]);
+
 
   const handleSendMessage = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -95,6 +102,7 @@ function App() {
                   </div>
               ))
             )}
+            <div ref={messagesEndRef} />
               </div>
 
               <form className="chat-input-area" onSubmit={handleSendMessage}>
