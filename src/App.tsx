@@ -85,10 +85,15 @@ function App() {
 
       const utterance = new SpeechSynthesisUtterance(speechText);
 
+      const voices = window.speechSynthesis.getVoices();
+
+      utterance.voice = voices.find(v => v.name === "Microsoft Zira - English (United States)") ?? null;
+      
 
 
-      utterance.rate = 1;
-      utterance.pitch = 1;
+
+      utterance.rate = 1.08;
+      utterance.pitch = 1.4;
       utterance.volume = 1;
 
 
