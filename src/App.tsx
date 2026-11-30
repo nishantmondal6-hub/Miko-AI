@@ -4,12 +4,18 @@ import "./App.css";
 
 type MikoState = "idle" | "listening" | "thinking" | "speaking";
 type MikoMood = "idle" | "happy" | "curious" | "sleepy" | "surprised";
+type ChatResponse = {
+  reply: string;
+
+};
+
+
 
 function App() {
   const [mikoState, setMikoState] = useState<MikoState>("idle");
   const [mikoMood] = useState<MikoMood>("idle");
   const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState<string[]>([]);
+  const [messages, setMessages] = useState<{ sender: "user" | "miko"; text: string }[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -18,15 +24,69 @@ function App() {
   }, [messages]);
 
 
-  const handleSendMessage = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSendMessage = async (
+    e: React.FormEvent<HTMLFormElement>
+
+  ) => {
     e.preventDefault();
+
 
     const trimmedMessage = message.trim();
 
     if (!trimmedMessage) return;
 
-    setMessages((prev) => [...prev, trimmedMessage]);
+    setMessages((prev) => [
+      ...prev,
+      { sender: "user", text: trimmedMessage },
+
+    ]);
+
     setMessage("");
+    setMikoState("thinking");
+
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+
+        },
+        body: JSON.stringify({
+          message: trimmedMessage,
+
+        }),
+
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to get response from Miko");
+
+      }
+
+      const data: ChatResponse = await response.json();
+
+      setMessages((prev) => [
+        ...prev,
+        { sender: "miko", text: data.reply },
+
+      ]);
+
+      setMikoState("speaking");
+
+
+    } catch (error) {
+      console.error("Chat error:", error);
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          sender: "miko",
+          text: "Oops! I couldn't connect to my brain. Please try again.",
+        },
+      ]);
+      setMikoState("idle");
+
+    }
 
   };
 
@@ -96,9 +156,12 @@ function App() {
               </p>
             ) : (
               messages.map((msg, index) => (
-                <div className="user-message" key={index}>
-                  <span>YOU</span>
-                  <p>{msg}</p>
+                <div 
+                className={msg.sender === "user" ? "user-messsage" : "miko-message"}
+                key={index}
+                >
+                  <span>{msg.sender === "user" ? "YOU" : "MIKO"}</span>
+                  <p>{msg.text}</p>
                   </div>
               ))
             )}
