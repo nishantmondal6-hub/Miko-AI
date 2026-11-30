@@ -4,10 +4,31 @@ import "./App.css";
 
 type MikoState = "idle" | "listening" | "thinking" | "speaking";
 type MikoMood = "idle" | "happy" | "curious" | "sleepy" | "surprised";
-type ChatResponse = {
-  reply: string;
+type SpeechRecognitionEvent = {
+  results: ArrayLike<ArrayLike<SpeechRecognitionResult>>;
 
 };
+
+type SpeechRecognitionInstance = {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  onresult: ((event: SpeechRecognitionEvent) => void) | null;
+  onerror: ((event: SpeechRecognitionEvent) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+
+};
+
+type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance;
+
+type SpeechRecognitionWindow = Window & {
+  SpeechRecognition?: SpeechRecognitionConstructor;
+  webkitSpeechRecognition?: SpeechRecognitionConstructor;
+
+};
+
 
 
 
@@ -17,11 +38,69 @@ function App() {
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<{ sender: "user" | "miko"; text: string }[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
 
   }, [messages]);
+
+  const toggleListening = () => {
+    if (recognitionRef.current) {
+      recognitionRef.current.stop();
+      return;
+    }
+
+    const speechWindow = window as SpeechRecognitionWindow;
+    const SpeechRecognitionAPI = 
+      speechWindow.SpeechRecognition ||
+      speechWindow.webkitSpeechRecognition;
+
+      if (!SpeechRecognitionAPI) {
+        alert("Speech recognition is not supported in this browser. Please use Chrome.");
+        return;
+      }
+
+      const recognition = new SpeechRecongnitionAPI();
+
+      recognition.lang = "en-IN";
+
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        setMessage(transcript);
+
+      };
+      recognition.onerror = (event) => {
+        console.error("Microphone error:", event);
+        setMikoState("idle");
+        recognitionRef.current = null;
+
+      };
+
+      recognition.onend = () => {
+        setMikoState("idle");
+        recognitionRef.current = null;
+
+      };
+
+      recognitionRef.current = recognition;
+      setMikoState("listening");
+
+      try {
+        recognition.start();
+
+      } catch (error) {
+        console.error("Could not start microphone:", error);
+        recognitionRef.current = null;
+        setMikoState("idle");
+
+      }
+    };
+
 
 
   const handleSendMessage = async (
@@ -92,7 +171,7 @@ function App() {
 
 
 
-      utterance.rate = 1;
+      utterance.rate = 0.95;
       utterance.pitch = 1.7;
       utterance.volume = 1;
 
@@ -181,12 +260,7 @@ function App() {
         <div className="controls">
           <button 
           className="speak-button"
-          onClick={() =>
-            setMikoState(
-              mikoState === "listening" ? "idle" : "listening"
-
-            )
-          }
+          onClick={toggleListening}
           >
             <span className="button-icon">
               {mikoState === "listening" ?  "■" : "🎙"}
