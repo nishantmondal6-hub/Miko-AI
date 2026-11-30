@@ -73,7 +73,26 @@ function App() {
 
       ]);
 
-      setMikoState("speaking");
+      const utterance = new SpeechSynthesisUtterance(data.reply);
+
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+
+      utterance.onend = () => {
+        utterance.onend = () => {
+          setMikoState("idle");
+        };
+
+        utterance.onerror = () => {
+          setMikoState("idle");
+
+        };
+        setMikoState("speaking");
+        window.speechSynthesis.speak(utterance);
+        
+      }
+
 
 
     } catch (error) {
