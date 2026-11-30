@@ -54,6 +54,7 @@ function App() {
   const [mikoState, setMikoState] = useState<MikoState>("idle");
   const [mikoMood] = useState<MikoMood>("idle");
   const [message, setMessage] = useState("");
+  const [isMuted, setIsMuted] = useState(false);
   const [messages, setMessages] = useState<{ sender: "user" | "miko"; text: string }[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
@@ -137,6 +138,11 @@ function App() {
       { sender: "user", text: trimmedMessage },
 
     ]);
+
+    if (isMuted) {
+      setMikoState("idle");
+      return;
+    }
 
     setMessage("");
     setMikoState("thinking");
@@ -280,6 +286,22 @@ function App() {
           className="speak-button"
           onClick={toggleListening}
           >
+
+          <button
+            className="mute-button"
+            onClick={() => {
+              if (!isMuted) {
+                window.speechSynthesis.cancel();
+                setMikoState("idle");
+
+              }
+
+              setIsMuted(!isMuted);
+
+            }}
+            >
+              {isMuted ? "🔇 Unmute Miko" : "🔊 Mute Miko"}
+            </button>
             <span className="button-icon">
               {mikoState === "listening" ?  "■" : "🎙"}
             </span>
