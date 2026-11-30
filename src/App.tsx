@@ -102,12 +102,14 @@ function App() {
       };
 
       console.log("Attempting to start Miko speech...");
-      window.speechSynthesis.resume();
+      window.speechSynthesis.cancel();
 
       window.speechSynthesis.resume();
 
-      console.log("Speech paused:", window.speechSynthesis.paused);
-      console.log("Speech pending:", window.speechSynthesis.pending);
+      setMikoState("speaking");
+
+      window.speechSynthesis.speak(utterance);
+      
 
       
 
