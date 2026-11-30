@@ -4,16 +4,34 @@ import "./App.css";
 
 type MikoState = "idle" | "listening" | "thinking" | "speaking";
 type MikoMood = "idle" | "happy" | "curious" | "sleepy" | "surprised";
+
+type ChatResponse = {
+  reply: string;
+
+};
+
 type SpeechRecognitionEvent = {
   results: ArrayLike<ArrayLike<SpeechRecognitionResult>>;
 
 };
 
+type MikoSpeechAlternate = {
+  transcript: string;
+
+};
+
+type MikoSpeechResult = ArrayLike<MikoSpeechAlternate>;
+
+type MikoSpeechEvent = {
+  results: ArrayLike<MikoSpeechResult>;
+};
+
+
 type SpeechRecognitionInstance = {
   lang: string;
   continuous: boolean;
   interimResults: boolean;
-  onresult: ((event: SpeechRecognitionEvent) => void) | null;
+  onresult: ((event: MikoSpeechEvent) => void) | null;
   onerror: ((event: SpeechRecognitionEvent) => void) | null;
   onend: (() => void) | null;
   start: () => void;
@@ -62,7 +80,7 @@ function App() {
         return;
       }
 
-      const recognition = new SpeechRecongnitionAPI();
+      const recognition = new SpeechRecognitionAPI();
 
       recognition.lang = "en-IN";
 
