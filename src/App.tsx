@@ -67,6 +67,11 @@ function App() {
 
       const data: ChatResponse = await response.json();
 
+      console.log("Miko reply:", data.reply);
+      console.log("Speech supported:", "speechSynthesis" in window);
+      console.log("Speech speaking:", window.speechSynthesis.speaking);
+      
+
       setMessages((prev) => [
         ...prev,
         { sender: "miko", text: data.reply },
@@ -90,7 +95,7 @@ function App() {
         };
         setMikoState("speaking");
         window.speechSynthesis.speak(utterance);
-        
+
       }
 
 
