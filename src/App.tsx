@@ -78,7 +78,14 @@ function App() {
 
       ]);
 
-      const utterance = new SpeechSynthesisUtterance(data.reply);
+      const speechText = data.reply
+      .replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\u20E3]/gu, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+
+      const utterance = new SpeechSynthesisUtterance(speechText);
+
+
 
       utterance.rate = 1;
       utterance.pitch = 1;
