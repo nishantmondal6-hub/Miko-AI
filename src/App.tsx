@@ -240,7 +240,7 @@ function App() {
 
 
 
-      utterance.rate = 0.9;
+      utterance.rate = 0.85;
       utterance.pitch = 1.7;
       utterance.volume = 1;
 
