@@ -215,21 +215,13 @@ function App() {
       const targetLanguage = languageMap[detectedLanguage] ?? "en-US";
 
       const matchingVoice =
-        voices.find(
-          v =>v.lang.toLowerCase() === targetLanguage.toLowerCase()
-
-        ) ??
-        voices.find(
-          v => v.lang.toLowerCase().startsWith(
-            targetLanguage.split("-")[0].toLowerCase()
-
-          )
-        ) ??
-        voices.find(v => v.lang.startsWith("en")) ??
+        voices.find(v => v.lang.toLowerCase().startsWith("hi")) ??
+        voices.find(v => v.lang.toLowerCase().startsWith("en")) ??
+        voices[0] ??
         null;
-
-        utterance.lang = targetLanguage;
+        
         utterance.voice = matchingVoice;
+        utterance.lang = matchingVoice?.lang ?? targetLanguage;
 
 
 
