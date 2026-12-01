@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
+import { franc } from "franc-min";
 import MikoFace from "./components/MikoFace";
 import "./App.css";
+
 
 type MikoState = "idle" | "listening" | "thinking" | "speaking";
 type MikoMood = "idle" | "happy" | "curious" | "sleepy" | "surprised";
@@ -45,6 +47,24 @@ type SpeechRecognitionWindow = Window & {
   SpeechRecognition?: SpeechRecognitionConstructor;
   webkitSpeechRecognition?: SpeechRecognitionConstructor;
 
+};
+
+const languageMap: Record<string, string> = {
+  eng: "en-US",
+  deu: "de=DE",
+  spa: "es-ES",
+  fra: "fr-FR",
+  hin: "hi-IN",
+  ind: "id-ID",
+  ita: "it-IT",
+  jpn: "ja-JP",
+  kor: "ko-KR",
+  nld: "nl-NL",
+  pol: "pl-PL",
+  por: "pt-BR",
+  rus: "ru-RU",
+  cmn: "zh-CN",
+  yue: "zh-HK",
 };
 
 
@@ -191,12 +211,32 @@ function App() {
 
       const voices = window.speechSynthesis.getVoices();
 
-      utterance.voice = voices.find(v => v.name === "Microsoft Zira - English (United States)") ?? null;
+      const detectedLanguage = franc(data.reply);
+      const targetLanguage = languageMap[detectedLanguage] ?? "en-US";
+
+      const matchingVoice =
+        voices.find(
+          v =>v.lang.toLowerCase() === targetLanguage.toLowerCase()
+
+        ) ??
+        voices.find(
+          v => v.lang.toLowerCase().startsWith(
+            targetLanguage.split("-")[0].toLowerCase()
+
+          )
+        ) ??
+        voices.find(v => v.lang.startsWith("en")) ??
+        null;
+
+        utterance.lang = targetLanguage;
+        utterance.voice = matchingVoice;
 
 
 
 
-      utterance.rate = 0.95;
+
+
+      utterance.rate = 0.9;
       utterance.pitch = 1.7;
       utterance.volume = 1;
 
