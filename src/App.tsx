@@ -2,6 +2,13 @@ import { useState, useEffect, useRef } from "react";
 import { franc } from "franc-min";
 import MikoFace from "./components/MikoFace";
 import "./App.css";
+import {
+  openYoutube,
+  searchYoutube,
+} from "./services/computerControl";
+
+
+
 
 
 type MikoState = "idle" | "listening" | "thinking" | "speaking";
@@ -164,6 +171,56 @@ function App() {
     setMikoState("thinking");
 
     try {
+
+      const youtubeSearchMatch = trimmedMessage.match(/\b(?:search|find)\s+(.+?)\s+(?:on\s+)?youtube\b/i) || trimmedMessage.match(/\byoutube\s+(?:search|for)\s(.+)/i);
+
+      const youtubeOpenMatch = /\b(?:open|launch)\s+(?:youtube|yt)\b/i.test( trimmedMessage );
+
+      let localReply: string | null = null;
+
+      if (youtubeSearchMatch) {
+        const query = youtubeSearchMatch[1].trim();
+
+        await searchYoutube(query);
+
+        localReply = `Searching Youtube for ${query}.`;
+
+      }
+
+      else if (youtubeOpenMatch) {
+        await openYoutube();
+
+        localReply = "Opening Youtube!";
+
+      }
+
+      if (localReply) {
+        setMessages((prev) => [
+          ...prev,
+          { sender: "miko", text: localReply! },
+
+        ]);
+
+        if (!isMuted) {
+          const utterance = new SpeechSynthesisUtterance(localReply);
+
+          utterance.onend = () => setMikoState("idle");
+          utterance.onerror = () => setMikoState("idle");
+
+          window.speechSynthesis.cancel();
+          setMikoState("speaking");
+          window.speechSynthesis.cancel();
+          setMikoState("speaking");
+          window.speechSynthesis.speak(utterance);
+
+        } else {
+          setMikoState("idle");
+
+        }
+
+        return;
+        
+      }
       const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
       const response = await fetch(`${API_URL.replace(/\/+$/, "")}/api/chat`, {
