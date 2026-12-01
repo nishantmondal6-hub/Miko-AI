@@ -172,9 +172,18 @@ function App() {
 
     try {
 
+      console.log("MIKO COMMAND:", trimmedMessage);
+      console.log("LOCAL AGENT COMMAND CHECK:");
+
+
       const youtubeSearchMatch = trimmedMessage.match(/\b(?:search|find)\s+(.+?)\s+(?:on\s+)?youtube\b/i) || trimmedMessage.match(/\byoutube\s+(?:search|for)\s(.+)/i);
+  
 
       const youtubeOpenMatch = /\b(?:open|launch)\s+(?:youtube|yt)\b/i.test( trimmedMessage );
+
+      
+      console.log("YOUTUBE SEARCH MATCH:", youtubeSearchMatch);
+      console.log("YOUTUBE OPEN MATCH:", youtubeOpenMatch);
 
       let localReply: string | null = null;
 
