@@ -4,8 +4,9 @@ import MikoFace from "./components/MikoFace";
 import "./App.css";
 import {
   searchYouTube,
-} from "./services/computerControl";
-import { openYouTube } from "./services/computerControl";
+  openWebsiteByName,
+} from "./services/browserControl";
+import { openYouTube } from "./services/browserControl";
 
 
 
@@ -172,14 +173,18 @@ function App() {
 
     try {
 
-      console.log("MIKO COMMAND:", trimmedMessage);
-      console.log("LOCAL AGENT COMMAND CHECK:");
-
+     
 
       const youtubeSearchMatch = trimmedMessage.match(/\b(?:search|find)\s+(.+?)\s+(?:on\s+)?youtube\b/i) || trimmedMessage.match(/\byoutube\s+(?:search|for)\s(.+)/i);
   
 
       const youtubeOpenMatch = /\b(?:open|launch)\s+(?:youtube|yt)\b/i.test( trimmedMessage );
+
+      const openSiteMatch = trimmedMessage.match(
+        /\b(?:open|launch|visit|go to)\s+(.+?)(?:\s+website)?[.!?]*$/i
+      );
+
+
 
       
       console.log("YOUTUBE SEARCH MATCH:", youtubeSearchMatch);
@@ -190,18 +195,25 @@ function App() {
       if (youtubeSearchMatch) {
         const query = youtubeSearchMatch[1].trim();
 
-        await searchYouTube(query);
+        searchYouTube(query);
 
         localReply = `Searching YouTube for ${query}.`;
 
       }
 
       else if (youtubeOpenMatch) {
-        await openYouTube();
+        openYouTube();
 
         localReply = "Opening YouTube!";
 
+      } else if (openSiteMatch) {
+        const site = openSiteMatch[1].trim();
+
+        openWebsiteByName(site);
+        localReply = `Opening ${site} for you`;
+
       }
+
 
       if (localReply) {
         setMessages((prev) => [
@@ -306,7 +318,7 @@ function App() {
 
 
 
-      utterance.rate = 0.85;
+      utterance.rate = 0.9;
       utterance.pitch = 1.7;
       utterance.volume = 1;
 
