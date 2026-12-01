@@ -209,7 +209,19 @@ function App() {
 
       const utterance = new SpeechSynthesisUtterance(speechText);
 
-      const voices = window.speechSynthesis.getVoices();
+     let voices = window.speechSynthesis.getVoices();
+
+     if (voices.length === 0) {
+      voices = await new Promise<SpeechSynthesisVoice[]>((resolve) => {
+        window.speechSynthesis.onvoiceschanged = () => {
+          resolve(window.speechSynthesis.getVoices());
+          };
+
+        });
+
+        }
+      
+     
 
       const detectedLanguage = franc(data.reply);
       const targetLanguage = languageMap[detectedLanguage] ?? "en-US";
