@@ -190,9 +190,63 @@ footer {
 .controls {
   display: flex;
   justify-content: center;
+  align-items: center;
+  gap: 16px;
   margin-top: 32px;
+  flex-wrap: wrap;
+
 
 }
+
+.mute-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 190px;
+  padding: 16px 28px;
+
+  border: 1px solid #65dfff;
+  border-radius: 50px;
+
+  background: linear-gradient(
+    135deg,
+  #172b64,
+  #254d9c,
+  #4430a0
+
+
+  );
+
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 12px #00d9ff66,
+              0 0 30px #4169e155,
+              inset 0 0 12px #ffffff18;
+
+              animation: floatingButton 3s ease-in-out infinite;
+
+              transition: box-shadow 0.3s ease, border-color 0.3s ease;
+
+}
+
+
+
+.mute-button:hover {
+ border-color: #ffffff;
+ box-shadow: 0 0 18px #00d9ff,
+             0 0 45px #ffffff33,
+             inset 0 0 15px #ffffff33;
+
+}
+
+
+
 
 .speak-button {
   position: relative;

@@ -287,27 +287,34 @@ function App() {
           onClick={toggleListening}
           >
 
-          <button
-            className="mute-button"
-            onClick={() => {
-              if (!isMuted) {
-                window.speechSynthesis.cancel();
-                setMikoState("idle");
-
-              }
-
-              setIsMuted(!isMuted);
-
-            }}
-            >
-              {isMuted ? "🔇 Unmute Miko" : "🔊 Mute Miko"}
-            </button>
             <span className="button-icon">
-              {mikoState === "listening" ?  "■" : "🎙"}
-            </span>
-            {mikoState === "listening" ? "Stop listening" :"Speak to Miko"}
-          </button>
-        </div>
+              {mikoState === "listening" ? "■" : "🎙"}
+              </span>
+
+              {mikoState === "listening" ? "Stop listening" : "Speak to Miko"}
+              </button>
+
+              <button
+              className="mute-button"
+              onClick={() => {
+                if (!isMuted) {
+                  window.speechSynthesis.cancel();
+                  if (mikoState === "speaking") {
+                    setMikoState("idle");
+
+                  }
+                }
+                setIsMuted(!isMuted);
+
+              }}
+              >
+                {isMuted ? "🔇 Unmute Miko" : "🔊 Mute Miko"}
+              </button>
+              </div>
+              
+
+
+
 
         <div className="chat-panel">
 
