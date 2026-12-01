@@ -139,10 +139,6 @@ function App() {
 
     ]);
 
-    if (isMuted) {
-      setMikoState("idle");
-      return;
-    }
 
     setMessage("");
     setMikoState("thinking");
@@ -180,6 +176,11 @@ function App() {
         { sender: "miko", text: data.reply },
 
       ]);
+
+       if (isMuted) {
+      setMikoState("idle");
+      return;
+    }
 
       const speechText = data.reply
       .replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\u20E3]/gu, "")
@@ -311,7 +312,7 @@ function App() {
                 {isMuted ? "🔇 Unmute Miko" : "🔊 Mute Miko"}
               </button>
               </div>
-              
+
 
 
 
