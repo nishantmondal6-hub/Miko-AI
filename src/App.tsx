@@ -190,6 +190,10 @@ function App() {
       console.log("YOUTUBE SEARCH MATCH:", youtubeSearchMatch);
       console.log("YOUTUBE OPEN MATCH:", youtubeOpenMatch);
 
+      console.log("OPEN SITE MATCH:", openSiteMatch);
+      console.log("MESSAGE RECEIVED:", trimmedMessage);
+      
+
       let localReply: string | null = null;
 
       if (youtubeSearchMatch) {
