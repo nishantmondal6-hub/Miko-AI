@@ -1,6 +1,6 @@
 const LOCAL_AGENT_URL = "http://127.0.0.1:8001";
 
-export async function openYoutube() {
+export async function openYouTube() {
     const response = await fetch(
         `${LOCAL_AGENT_URL}/open-youtube`,
         {
@@ -18,7 +18,7 @@ export async function openYoutube() {
 
 }
 
-export async function searchYoutube(query: string) {
+export async function searchYouTube(query: string) {
     const response = await fetch(
         `${LOCAL_AGENT_URL}/search-youtube?query=${encodeURIComponent(query)}`,
         {
@@ -26,7 +26,7 @@ export async function searchYoutube(query: string) {
         }
     );
     if (!response.ok) {
-        throw new Error("Failed to search Youtube");
+        throw new Error("Failed to search YouTube");
     }
     return response.json();
     

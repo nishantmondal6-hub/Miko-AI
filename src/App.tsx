@@ -3,9 +3,9 @@ import { franc } from "franc-min";
 import MikoFace from "./components/MikoFace";
 import "./App.css";
 import {
-  openYoutube,
-  searchYoutube,
+  searchYouTube,
 } from "./services/computerControl";
+import { openYouTube } from "./services/computerControl";
 
 
 
@@ -181,16 +181,16 @@ function App() {
       if (youtubeSearchMatch) {
         const query = youtubeSearchMatch[1].trim();
 
-        await searchYoutube(query);
+        await searchYouTube(query);
 
-        localReply = `Searching Youtube for ${query}.`;
+        localReply = `Searching YouTube for ${query}.`;
 
       }
 
       else if (youtubeOpenMatch) {
-        await openYoutube();
+        await openYouTube();
 
-        localReply = "Opening Youtube!";
+        localReply = "Opening YouTube!";
 
       }
 
