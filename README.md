@@ -17,7 +17,7 @@ It has:
 6. It has a Microphone
 7. It can speak and also lip sync that
 8. Mute and Unmute button
-9. Browser control feature(currently working on it half done)
+9. Browser control feature(but it's only working on my system)
 
     
 <h1>Tech Stack:</h1>
@@ -35,6 +35,6 @@ It has:
 <h1>Permissions: Microphone</h1>
 
 <h1>KNOWN LIMITATION: YOU CAN'T UPLOAD ANY MEDIA FILES AND ALL IN THIS</h1>
-<h2>In making of this project I got many errors and also in the middle of this project my health got worsen and I was in not the condition to continue but I still continue and that's the reason why I can't able to make this project more good</h2>
-<h2>I want to make a thing very obvious that I have used AI in this project sometimes I generated the code from it and pasted and sometimes I generated code from it and typed manually and mainly when error occured and I used AI a bit more because of my health and I hope you all will understand this and not deduct my hours</h2>
+<h2>In making of this project I got many errors and also in the middle of this project my health got worsen and I was in not the condition to continue but I still continue and that's the reason why I can't able to make this project more good and also can't able to make the browser control feature accessible for everyone because of the same reason</h2>
+<h2>I want to make a thing very obvious that I have used AI in this project sometimes I generated the code from it and pasted and sometimes I generated code from it and typed manually and mainly when error occured and I used AI a bit more because of my health and I hope you all will understand this and not deduct my hours and I didn't liked to Use AI too much that's why I can't able to make the Browser Control feature accessible for everyone</h2>
 
