@@ -5,6 +5,7 @@ import "./App.css";
 import {
   searchYouTube,
   openWebsiteByName,
+  searchGoogle,
 } from "./services/browserControl";
 import { openYouTube } from "./services/browserControl";
 
@@ -177,12 +178,20 @@ function App() {
 
       const youtubeSearchMatch = trimmedMessage.match(/\b(?:search|find)\s+(.+?)\s+(?:on\s+)?youtube\b/i) || trimmedMessage.match(/\byoutube\s+(?:search|for)\s(.+)/i);
 
+      const googleSearchMatch = trimmedMessage.match(
+        /\b(?:search|find)\s+(?:on\s+)?google\s+(?:for\s+)?(.+)/i
+      ) || trimmedMessage.match(
+        /\bgoogle\s+(?:search|for)\s+(.+)/i
+      );
+
+
+
       console.log("BROWSER CONTROL CHECK:", {
         message: trimmedMessage,
         isSecureContext: window.isSecureContext,
         popupAvailable: typeof window.open === "function"
       });
-      
+
 
       const youtubeOpenMatch = /\b(?:open|launch)\s+(?:youtube|yt)\b/i.test( trimmedMessage );
 
@@ -202,26 +211,24 @@ function App() {
 
       let localReply: string | null = null;
 
-      if (youtubeSearchMatch) {
+      if (googleSearchMatch) {
+        const query = googleSearchMatch[1].trim();
+        searchGoogle(query);
+        localReply = `Searching Google for ${query}.`;
+
+      } else if (youtubeSearchMatch) {
         const query = youtubeSearchMatch[1].trim();
-
         searchYouTube(query);
-
         localReply = `Searching YouTube for ${query}.`;
 
-      }
-
-      else if (youtubeOpenMatch) {
+      } else if (youtubeOpenMatch) {
         openYouTube();
-
-        localReply = "Opening YouTube!";
+        localReply = "Opening YouTube";
 
       } else if (openSiteMatch) {
         const site = openSiteMatch[1].trim();
-
         openWebsiteByName(site);
         localReply = `Opening ${site} for you`;
-
       }
 
 

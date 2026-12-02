@@ -27,10 +27,17 @@ export function openYouTube() {
 }
 
 export function searchYouTube(query: string) {
-    const url = "https://www.youtube.com/results?search_query=" + encodedURIComponent(query);
+    const url = "https://www.youtube.com/results?search_query=" + encodeURIComponent(query);
 
     return openWebsite(url);
 
+}
+
+export function searchGoogle(query: string) {
+    const url = "https://www.google.com/search?q=" + encodeURIComponent(query);
+
+    return openWebsite(url);
+    
 }
 
 export function openWebsiteByName(site: string) {
