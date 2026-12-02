@@ -2,12 +2,9 @@ import { useState, useEffect, useRef } from "react";
 import { franc } from "franc-min";
 import MikoFace from "./components/MikoFace";
 import "./App.css";
-import {
-  searchYouTube,
-  openWebsiteByName,
-  searchGoogle,
-} from "./services/browserControl";
-import { openYouTube } from "./services/browserControl";
+
+
+import { openWebsite } from "./services/computerControl";
 
 
 
@@ -60,7 +57,7 @@ type SpeechRecognitionWindow = Window & {
 
 const languageMap: Record<string, string> = {
   eng: "en-US",
-  deu: "de=DE",
+  deu: "de-DE",
   spa: "es-ES",
   fra: "fr-FR",
   hin: "hi-IN",
@@ -151,242 +148,220 @@ function App() {
 
 
 
-  const handleSendMessage = async (
-    e: React.FormEvent<HTMLFormElement>
+ const handleSendMessage = async (
+  e: React.FormEvent<HTMLFormElement>
+) => {
+  e.preventDefault();
 
-  ) => {
-    e.preventDefault();
+  const trimmedMessage = message.trim();
 
+  if (!trimmedMessage) return;
 
-    const trimmedMessage = message.trim();
+  setMessages((prev) => [
+    ...prev,
+    { sender: "user", text: trimmedMessage },
+  ]);
 
-    if (!trimmedMessage) return;
+  setMessage("");
+  setMikoState("thinking");
 
-    setMessages((prev) => [
-      ...prev,
-      { sender: "user", text: trimmedMessage },
+  try {
+    const API_URL =
+      import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
-    ]);
-
-
-    setMessage("");
-    setMikoState("thinking");
-
-    try {
-
-     
-
-      const youtubeSearchMatch = trimmedMessage.match(/\b(?:search|find)\s+(.+?)\s+(?:on\s+)?youtube\b/i) || trimmedMessage.match(/\byoutube\s+(?:search|for)\s(.+)/i);
-
-      const googleSearchMatch = trimmedMessage.match(
-        /\b(?:search|find)\s+(?:on\s+)?google\s+(?:for\s+)?(.+)/i
-      ) || trimmedMessage.match(
-        /\bgoogle\s+(?:search|for)\s+(.+)/i
-      );
-
-
-
-      console.log("BROWSER CONTROL CHECK:", {
-        message: trimmedMessage,
-        isSecureContext: window.isSecureContext,
-        popupAvailable: typeof window.open === "function"
-      });
-
-
-      const youtubeOpenMatch = /\b(?:open|launch)\s+(?:youtube|yt)\b/i.test( trimmedMessage );
-
-      const openSiteMatch = trimmedMessage.match(
-        /\b(?:open|launch|visit|go to)\s+(.+?)(?:\s+website)?[.!?]*$/i
-      );
-
-
-
-      
-      console.log("YOUTUBE SEARCH MATCH:", youtubeSearchMatch);
-      console.log("YOUTUBE OPEN MATCH:", youtubeOpenMatch);
-
-      console.log("OPEN SITE MATCH:", openSiteMatch);
-      console.log("MESSAGE RECEIVED:", trimmedMessage);
-      
-
-      let localReply: string | null = null;
-
-      if (googleSearchMatch) {
-        const query = googleSearchMatch[1].trim();
-        searchGoogle(query);
-        localReply = `Searching Google for ${query}.`;
-
-      } else if (youtubeSearchMatch) {
-        const query = youtubeSearchMatch[1].trim();
-        searchYouTube(query);
-        localReply = `Searching YouTube for ${query}.`;
-
-      } else if (youtubeOpenMatch) {
-        openYouTube();
-        localReply = "Opening YouTube";
-
-      } else if (openSiteMatch) {
-        const site = openSiteMatch[1].trim();
-        openWebsiteByName(site);
-        localReply = `Opening ${site} for you`;
-      }
-
-
-      if (localReply) {
-        setMessages((prev) => [
-          ...prev,
-          { sender: "miko", text: localReply! },
-
-        ]);
-
-        if (!isMuted) {
-          const utterance = new SpeechSynthesisUtterance(localReply);
-
-          utterance.onend = () => setMikoState("idle");
-          utterance.onerror = () => setMikoState("idle");
-
-          window.speechSynthesis.cancel();
-          setMikoState("speaking");
-          window.speechSynthesis.cancel();
-          setMikoState("speaking");
-          window.speechSynthesis.speak(utterance);
-
-        } else {
-          setMikoState("idle");
-
-        }
-
-        return;
-        
-      }
-      const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
-
-      const response = await fetch(`${API_URL.replace(/\/+$/, "")}/api/chat`, {
+    // STEP 1: Ask the multilingual command interpreter
+    const commandResponse = await fetch(
+      `${API_URL.replace(/\/+$/, "")}/api/command`,
+      {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-
         },
         body: JSON.stringify({
           message: trimmedMessage,
-
         }),
+      }
+    );
 
-      });
+    if (!commandResponse.ok) {
+      throw new Error("Failed to understand the command");
+    }
 
-      if (!response.ok) {
-        throw new Error("Failed to get response from Miko");
+    const command = await commandResponse.json();
 
+    console.log("MIKO COMMAND:", command);
+
+    // STEP 2: Handle website-opening commands
+    if (command.action === "open_website") {
+      const target = String(command.target || "")
+        .trim()
+        .toLowerCase();
+
+      const knownSites: Record<string, string> = {
+        youtube: "https://www.youtube.com",
+        yt: "https://www.youtube.com",
+        google: "https://www.google.com",
+        github: "https://github.com",
+        gmail: "https://mail.google.com",
+        instagram: "https://www.instagram.com",
+        facebook: "https://www.facebook.com",
+        wikipedia: "https://www.wikipedia.org",
+      };
+
+      let websiteUrl = knownSites[target];
+
+      if (!websiteUrl) {
+        const cleanTarget = target.replace(/^https?:\/\//i, "");
+
+        if (
+          !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(cleanTarget)
+        ) {
+          throw new Error("Miko returned an invalid website");
+        }
+
+        websiteUrl = `https://${cleanTarget}`;
       }
 
-      const data: ChatResponse = await response.json();
+      // Open website on the user's computer
+      await openWebsite(websiteUrl);
 
-      console.log("Miko reply:", data.reply);
-      console.log("Speech supported:", "speechSynthesis" in window);
-      console.log("Speech speaking:", window.speechSynthesis.speaking);
-
+      const localReply =
+        command.reply || `Opening ${target}.`;
 
       setMessages((prev) => [
         ...prev,
-        { sender: "miko", text: data.reply },
-
+        { sender: "miko", text: localReply },
       ]);
 
-       if (isMuted) {
+      if (!isMuted) {
+        const utterance = new SpeechSynthesisUtterance(localReply);
+
+        const detectedLanguage = franc(localReply);
+        const targetLanguage =
+          languageMap[detectedLanguage] ?? "en-US";
+
+        utterance.lang = targetLanguage;
+
+        utterance.onend = () => setMikoState("idle");
+        utterance.onerror = () => setMikoState("idle");
+
+        window.speechSynthesis.cancel();
+        setMikoState("speaking");
+        window.speechSynthesis.speak(utterance);
+      } else {
+        setMikoState("idle");
+      }
+
+      return;
+    }
+
+    // STEP 3: If it isn't a command, use normal Miko chat
+    const response = await fetch(
+      `${API_URL.replace(/\/+$/, "")}/api/chat`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: trimmedMessage,
+        }),
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to get response from Miko");
+    }
+
+    const data: ChatResponse = await response.json();
+
+    console.log("Miko reply:", data.reply);
+
+    setMessages((prev) => [
+      ...prev,
+      { sender: "miko", text: data.reply },
+    ]);
+
+    if (isMuted) {
       setMikoState("idle");
       return;
     }
 
-      const speechText = data.reply
-      .replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\u20E3]/gu, "")
+    // STEP 4: Existing speech functionality
+    const speechText = data.reply
+      .replace(
+        /[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\u20E3]/gu,
+        ""
+      )
       .replace(/\s{2,}/g, " ")
       .trim();
 
-      const utterance = new SpeechSynthesisUtterance(speechText);
+    const utterance = new SpeechSynthesisUtterance(speechText);
 
-     let voices = window.speechSynthesis.getVoices();
+    let voices = window.speechSynthesis.getVoices();
 
-     if (voices.length === 0) {
-      voices = await new Promise<SpeechSynthesisVoice[]>((resolve) => {
-        window.speechSynthesis.onvoiceschanged = () => {
-          resolve(window.speechSynthesis.getVoices());
+    if (voices.length === 0) {
+      voices = await new Promise<SpeechSynthesisVoice[]>(
+        (resolve) => {
+          window.speechSynthesis.onvoiceschanged = () => {
+            resolve(window.speechSynthesis.getVoices());
           };
-
-        });
-
         }
-      
-     
-
-      const detectedLanguage = franc(data.reply);
-      const targetLanguage = languageMap[detectedLanguage] ?? "en-US";
-
-      const matchingVoice =
-        voices.find(v => v.lang.toLowerCase().startsWith("hi")) ??
-        voices.find(v => v.lang.toLowerCase().startsWith("en")) ??
-        voices[0] ??
-        null;
-        
-        utterance.voice = matchingVoice;
-        utterance.lang = matchingVoice?.lang ?? targetLanguage;
-
-
-
-
-
-
-      utterance.rate = 0.9;
-      utterance.pitch = 1.7;
-      utterance.volume = 1;
-
-
-      utterance.onstart = () => {
-        console.log("MIKO SPEECH STARTED");
-
-      };
-
-      utterance.onend = () => {
-        console.log("MIKO SPEECH ENDED");
-        setMikoState("idle");
-
-      };
-
-      utterance.onerror = (event) => {
-        console.error("MIKO SPEECH ERROR:", event.error);
-        setMikoState("idle");
-      };
-
-      console.log("Attempting to start Miko speech...");
-      window.speechSynthesis.cancel();
-
-      window.speechSynthesis.resume();
-
-      setMikoState("speaking");
-
-      window.speechSynthesis.speak(utterance);
-      
-
-      
-
-
-
-
-    } catch (error) {
-      console.error("Chat error:", error);
-
-      setMessages((prev) => [
-        ...prev,
-        {
-          sender: "miko",
-          text: "Oops! I couldn't connect to my brain. Please try again.",
-        },
-      ]);
-      setMikoState("idle");
-
+      );
     }
 
-  };
+    const detectedLanguage = franc(data.reply);
+    const targetLanguage =
+      languageMap[detectedLanguage] ?? "en-US";
 
+    const matchingVoice =
+      voices.find((v) =>
+        v.lang.toLowerCase().startsWith(targetLanguage.slice(0, 2).toLowerCase())
+      ) ??
+      voices[0] ??
+      null;
+
+    utterance.voice = matchingVoice;
+    utterance.lang = matchingVoice?.lang ?? targetLanguage;
+
+    utterance.rate = 0.9;
+    utterance.pitch = 1.7;
+    utterance.volume = 1;
+
+    utterance.onstart = () => {
+      console.log("MIKO SPEECH STARTED");
+    };
+
+    utterance.onend = () => {
+      console.log("MIKO SPEECH ENDED");
+      setMikoState("idle");
+    };
+
+    utterance.onerror = (event) => {
+      console.error("MIKO SPEECH ERROR:", event.error);
+      setMikoState("idle");
+    };
+
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.resume();
+
+    setMikoState("speaking");
+    window.speechSynthesis.speak(utterance);
+
+  } catch (error) {
+    console.error("Chat error:", error);
+
+    setMessages((prev) => [
+      ...prev,
+      {
+        sender: "miko",
+        text: "Oops! I couldn't connect to my brain. Please try again.",
+      },
+    ]);
+
+    setMikoState("idle");
+  }
+};
 
   
 

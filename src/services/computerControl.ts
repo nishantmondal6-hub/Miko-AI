@@ -31,3 +31,22 @@ export async function searchYouTube(query: string) {
     return response.json();
     
 }
+
+export async function openWebsite(url: string) {
+    const response = await fetch(`${LOCAL_AGENT_URL}/open-website`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+
+        },
+        body: JSON.stringify({ url }),
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to open website");
+
+    }
+
+    return response.json();
+    
+}
