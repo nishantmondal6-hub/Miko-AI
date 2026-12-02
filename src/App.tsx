@@ -176,7 +176,13 @@ function App() {
      
 
       const youtubeSearchMatch = trimmedMessage.match(/\b(?:search|find)\s+(.+?)\s+(?:on\s+)?youtube\b/i) || trimmedMessage.match(/\byoutube\s+(?:search|for)\s(.+)/i);
-  
+
+      console.log("BROWSER CONTROL CHECK:", {
+        message: trimmedMessage,
+        isSecureContext: window.isSecureContext,
+        popupAvailable: typeof window.open === "function"
+      });
+      
 
       const youtubeOpenMatch = /\b(?:open|launch)\s+(?:youtube|yt)\b/i.test( trimmedMessage );
 
