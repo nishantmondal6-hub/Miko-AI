@@ -1,32 +1,40 @@
-# React + TypeScript + Vite
+<h1>Miko AI</h1>
+This project created using React+VITE
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+<h2>Here is the link for that:</h2>
+https://miko-ai-ivory.vercel.app/
 
-Currently, two official plugins are available:
+<h1>Miko AI Function:</h1>
+It is a cute mini AI companion AI assistant that can answer to your question.
+<img width="1250" height="866" alt="image" src="https://github.com/user-attachments/assets/c0458fa5-04be-434b-80cf-5f7fd1279961" />
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+It has:
+1. A lot of animations
+2. It shows emotions depending upon the situation
+3. It also blink eyes
+4. It's eyes follows the cursor
+5. It has a communication Interface
+6. It has a Microphone
+7. It can speak and also lip sync that
+8. Mute and Unmute button
+9. Browser control feature(currently working on it half done)
 
-## React Compiler
+    
+<h1>Tech Stack:</h1>
+1. React Native
+2. Vite
+3. TypeScript
+4. Python
+5. CSS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<h1>Requirements:</h1>
+1. Uvicorn
+2. npm
+3. vite
 
-## Expanding the Oxlint configuration
+<h1>Permissions: Microphone</h1>
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+<h1>KNOWN LIMITATION: YOU CAN'T UPLOAD ANY MEDIA FILES AND ALL IN THIS</h1>
+<h2>In making of this project I got many errors and also in the middle of this project my health got worsen and I was in not the condition to continue but I still continue and that's the reason why I can't able to make this project more good</h2>
+<h2>I want to make a thing very obvious that I have used AI in this project sometimes I generated the code from it and pasted and sometimes I generated code from it and typed manually and mainly when error occured and I used AI a bit more because of my health and I hope you all will understand this and not deduct my hours</h2>
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
