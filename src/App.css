@@ -10,7 +10,7 @@ body {
   min-height: 100vh;
   font-family: "Arial", sans-serif;
   background: #A5A6F6;
-  color: white;
+  color: rgb(161, 146, 146);
 
 }
 
@@ -208,7 +208,7 @@ footer {
   padding: 16px 28px;
 
   border: 1px solid #65dfff;
-  border-radius: 50px;
+  border-radius: 15px;
 
   background: linear-gradient(
     135deg,
@@ -229,9 +229,6 @@ footer {
               0 0 30px #4169e155,
               inset 0 0 12px #ffffff18;
 
-              animation: floatingButton 3s ease-in-out infinite;
-
-              transition: box-shadow 0.3s ease, border-color 0.3s ease;
 
 }
 
@@ -258,7 +255,7 @@ footer {
   padding: 16px 28px;
 
   border: 1px solid #65dfff;
-  border-radius: 50px;
+  border-radius: 15px;
 
   background: linear-gradient(
     135deg,
@@ -279,9 +276,6 @@ footer {
   0 0 30px #4169e155,
   inset 0 0 12px #ffffff18;
 
-  animation: floatingButton 3s ease-in-out infinite;
-
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
 
 
 }
@@ -502,7 +496,7 @@ footer {
   margin-bottom: 12px;
   padding: 12px 15px;
   border-radius: 12px;
-  background: rgba(35, 100, 180, 0.16);
+  background: rgba(105, 156, 218, 0.16);
   border-left: 2px solid #43dfff;
 
 }
@@ -528,9 +522,9 @@ footer {
   gap: 12px;
   padding: 8px;
 
-  border: 1px solid #398acb80;
+  border: 1px solid #03192c80;
   border-radius: 15px;
-  background: rgba(3, 12, 32, 0.8);
+  background: rgba(20, 160, 95, 0.8);
 
 }
 
