@@ -78,16 +78,17 @@
   height: calc(100vh - 116px);
   min-height: 620px;
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: 0;
   padding-top: 24px;
+  direction: ltr;
 }
 
 .companion-card,
 .chat-panel {
   border: 1px solid #dddddd;
-  border-radius: 0;
-  background: #ffffff;
+  border-radius: 18px;
+  background: #f0eee8;
   box-shadow: none;
 }
 
