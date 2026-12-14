@@ -83,15 +83,7 @@ body {
   letter-spacing: 1px;
   margin-bottom: 14px;
 
-  background: linear-gradient(
-    110deg,
-    #867676 5%,
-    #8ceaff 35%,
-    #5e797e 60%,
-    #665b6e 85%,
-    #695959 100%
-  );
-
+  background: black;
   background-size: 200% auto;
   background-clip: text;
   -webkit-background-clip: text;
@@ -553,3 +545,4 @@ footer {
 }
 
 
+}
