@@ -61,7 +61,7 @@
 .brand-name {
   display: block;
   color: #202126;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, sans-serif;
   font-size: 25px;
   line-height: 22px;
   letter-spacing: -1.2px;
@@ -126,8 +126,8 @@
 }
 
 .icon-button:hover {
-  background: #fff;
-  transform: rotate(-20deg);
+  background: #eeeeee;
+  transform: none;
 }
 .workspace-grid {
   height: calc(100vh - 116px);
@@ -140,7 +140,7 @@
 
 .companion-card,
 .chat-panel {
-  border: 1px solid #e6e6e1;
+  border: 1px solid #dddddd;
   border-radius: 0;
   background: #ffffff;
   box-shadow: none;
@@ -155,7 +155,7 @@
   padding: 26px;
   overflow: hidden;
   background: #ffffff;
-  border-radius: 20px 0 0 20px;
+  border-radius: 0;
   border-right: none;
 }
 
@@ -228,7 +228,7 @@
   z-index: 2;
   margin: -8px 0 18px;
   color: #77796f;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, sans-serif;
   font-size: 14px;
   text-align: center;
 }
@@ -247,9 +247,8 @@
 .send-button,
 .suggestion-chip,
 .icon-button {
-  border: 0;
   cursor: pointer;
-  transition: 160ms ease;
+
 }
 
 .speak-button {
@@ -258,8 +257,8 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  border-radius: 12px;
-  background: #6f5be3;
+  border-radius: 4px;
+  background: #333333;
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -267,13 +266,13 @@
 }
 
 .speak-button:hover {
-  background: #604bcf;
+  background: #222222;
   transform: none;
   box-shadow: none;
 }
 
 .speak-button.is-listening {
-  background: #775fe3;
+  background: #333333;
 }
 .mute-button {
   width: 38px;
@@ -282,12 +281,12 @@
   place-items: center;
   padding: 0;
   border: none;
-  border-radius: 8px;
+  border-radius: 4px;
   background: transparent;
   color: #555;
   font-size: 16px;
   cursor: pointer;
-  transition: color 0.15s ease;
+
 }
 
 .mute-button:hover {
@@ -306,7 +305,7 @@
   flex-direction: column;
   overflow: hidden;
   background: #ffffff;
-  border-radius: 0 20px 20px 0;
+  border-radius: 0;
 }
 
 .chat-header {
@@ -316,7 +315,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 28px;
-  border-bottom: 1px solid rgba(32, 33, 38, 0.08);
+  border-bottom: 1px solid #eeeeee;
 }
 
 .chat-header h2 {
@@ -370,7 +369,7 @@ footer {
 
 .empty-kicker {
   margin-bottom: 14px;
-  color: #765fe3;
+  color: #333333;
 }
 
 .empty-state h3 {
@@ -400,66 +399,54 @@ footer {
 
 .suggestion-chip {
   min-width: 0;
-  height: 92px;
+  height: 72px;
   display: grid;
   grid-template-columns: 1fr auto;
   align-content: space-between;
-  padding: 15px;
-  border: 1px solid rgba(32, 33, 38, 0.09);
-  border-radius: 18px 12px 16px 10px;
-  background: #fbfbf8;
-  color: #55574f;
+  padding: 12px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #333333;
   text-align: left;
 }
 
 .suggestion-chip:hover {
-  border-color: rgba(117, 95, 227, 0.34);
-  background: #f7f5ff;
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(79, 69, 130, 0.07);
+  border-color: #cccccc;
+  background: #f5f5f5;
+  transform: none;
+  box-shadow: none;
 }
 
-.suggestion-chip:nth-child(2) {
-  transform: rotate(0.7deg);
-}
-
-.suggestion-chip:nth-child(3) {
-  transform: rotate(-0.6deg);
-}
-
-.suggestion-chip:nth-child(2):hover,
-.suggestion-chip:nth-child(3):hover {
-  transform: translateY(-3px) rotate(0deg);
-}
-
+ 
 .suggestion-label {
   grid-column: 1 / -1;
   color: #989a92;
   font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
 }
 
 .suggestion-text {
   max-width: 130px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, sans-serif;
   font-size: 15px;
   line-height: 1.25;
 }
 
 .suggestion-arrow {
   align-self: end;
-  color: #7d67dc;
+  color: #333333;
   font-size: 16px;
 }
 
 .message {
   max-width: 72%;
-  padding: 14px 16px;
-  border: 1px solid rgba(32, 33, 38, 0.08);
-  border-radius: 16px;
-  background: #f8f8f4;
+  padding: 12px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: #f7f7f7;
 }
 
 .message-author {
@@ -482,9 +469,8 @@ footer {
 
 .user-message {
   align-self: flex-end;
-  border-bottom-right-radius: 5px;
-  background: #eeeafd;
-  border-color: #ddd7fb;
+  background: #eeeeee;
+  border-color: #dddddd;
 }
 
 .user-message .message-author {
@@ -493,15 +479,15 @@ footer {
 
 .miko-message {
   align-self: flex-start;
-  border-bottom-left-radius: 5px;
-  background: #fff;
+  border-color: e5e5e5;
+  background: #ffffff;
 }
 
 
 .composer-wrap {
   flex: 0 0 auto;
   padding: 14px 28px 12px;
-  border-top: 1px solid rgba(32, 33, 38, 0.08);
+  border-top: 1px solid #eeeeee;
   background: rgba(255, 255, 255, 0.92);
 }
 
@@ -511,15 +497,15 @@ footer {
   align-items: center;
   gap: 8px;
   padding: 7px;
-  border: 1px solid rgba(32, 33, 38, 0.11);
+  border: 1px solid #dddddd;
   border-radius: 15px;
   background: #fdfdfa;
-  transition: 160ms ease;
+
 }
 
 .chat-input-area:focus-within {
-  border-color: rgba(117, 95, 227, 0.55);
-  box-shadow: 0 0 0 4px rgba(117, 95, 227, 0.08);
+  border-color: #999999;
+  box-shadow: none;
 }
 
 .chat-input-area input {
@@ -543,7 +529,7 @@ footer {
   display: grid;
   flex: 0 0 42px;
   place-items: center;
-  border-radius: 11px;
+  border-radius: 4px;
 }
 
 .composer-mic {
@@ -566,10 +552,10 @@ footer {
 }
 
 .send-button:hover:not(:disabled) {
-  background: #604bcf;
-  border-color: #604bcf;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(111, 91, 227, 0.18);
+  background: #222222;
+  border-color: #222222;
+  transform: none;
+  box-shadow: none;
 }
 
 .send-button:disabled {
@@ -587,22 +573,17 @@ footer {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid rgba(117, 95, 227, 0.24);
-  outline-offset: 2px;
+  outline: 2px solid #777777;
+  outline-offset: 1px;
 }
 
 .chat-input-area input:focus-visible {
   outline: 0;
 }
 
-@keyframes slowSpin {
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
 
-@keyframes thinking-dot {
-  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
-  30% { opacity: 1; transform: translateY(-3px); }
-}
+
+
 @media (max-width: 980px) {
   .app {
     padding: 0 20px 20px;
@@ -654,35 +635,6 @@ input:focus-visible {
 
   .chat-messages {
     padding: 20px 18px;
-  }
-
-  .composer-wrap {
-    padding: 12px 14px 9px;
-  }
-
-  .empty-state {
-    width: 100%;
-  }
-
-  .empty-state h3 {
-    max-width: 420px;
-    font-size: 38px;
-  }
-
-  .empty-index {
-    display: none;
-  }
-
-  .suggestion-list {
-    grid-template-columns: 1fr;
-  }
-
-  .suggestion-chip {
-    height: 64px;
-  }
-
-  .suggestion-chip:nth-child(3) {
-    display: none;
   }
 
   .message {
