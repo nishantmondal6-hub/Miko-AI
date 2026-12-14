@@ -376,7 +376,7 @@ function App() {
           </div>
         </div>
         <div className="topbar-actions">
-          <span className="session-status"><i /> Live session</span>
+          
           <button
             className="icon-button"
             type="button"
@@ -395,9 +395,7 @@ function App() {
           <div className="companion-orbit" aria-label="Miko is animated">
             <MikoFace state={mikoState} mood={mikoMood} />
             </div>
-          
-
-
+        
   
 
           <div className="controls">

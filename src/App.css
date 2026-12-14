@@ -270,14 +270,22 @@
 }
 
 .mute-button {
-  height: 50px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #e6e4ef;
-  border-radius: 14px;
-  background: #faf9ff;
-  color: #6556b8;
-  font-size: 18px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #555;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.mute-button:hover {
+  color: #6f5be3;
+  background: transparent;
+  transform: none;
+  box-shadow: none;
 }
 
 .mute-button.is-muted {
@@ -332,6 +340,12 @@
 .chat-messages.is-empty .empty-state {
   display: none;
 }
+.orbit,
+.orbit-one,
+.orbit-two,
+.companion-card::before {
+  display: none !important;
+}
 
 .empty-index {
   position: absolute;
@@ -341,6 +355,9 @@
   font-family: Georgia, "Times New Roman", serif;
   font-size: 84px;
   line-height: 1;
+}
+footer {
+  border-top: none;
 }
 
 .empty-kicker {
