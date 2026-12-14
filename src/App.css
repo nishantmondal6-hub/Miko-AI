@@ -62,8 +62,8 @@ body {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #00e6a0;
-  box-shadow: 0 0 12px #00e6a0;
+  background: #0c382b;
+  box-shadow: 0 0 12px #1f5e4b;
 
 }
 
@@ -89,11 +89,11 @@ body {
 
   background: linear-gradient(
     110deg,
-    #ffffff 5%,
+    #867676 5%,
     #8ceaff 35%,
-    #65a5ff 60%,
-    #d6a4ff 85%,
-    #ffffff 100%
+    #5e797e 60%,
+    #665b6e 85%,
+    #695959 100%
   );
 
   background-size: 200% auto;
