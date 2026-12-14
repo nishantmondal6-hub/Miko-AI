@@ -23,12 +23,7 @@ body {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-  radial-gradient(ellipse at 50% 45%, rgba(0, 180, 255, 0.22), transparent 45%),
-  radial-gradient(ellipse at 15% 20%, rgba(0, 217, 255, 0.13), transparent 35%),
-  radial-gradient(ellipse at 85% 10%, rgba(130, 60, 255, 0.2), transparent 35%),
-  linear-gradient(180deg, #080e25, #030611);
-}
+
 
 .topbar {
   display: flex;
