@@ -347,27 +347,11 @@ function App() {
     <main className="app">
       <header className="topbar">
         <div className="brand" aria-label="Miko AI">
-          <span className="brand-mark" aria-hidden="true">
-            <span />
-            <span />
-          </span>
-
+         
           <div>
             <span className="brand-name">miko</span>
             <span className="brand-tag">AI companion</span>
           </div>
-        </div>
-
-        <div className="topbar-actions">
-          <button
-            className="icon-button"
-            type="button"
-            aria-label="Clear conversation"
-            title="Clear conversation"
-            onClick={() => setMessages([])}
-          >
-            <span aria-hidden="true">↺</span>
-          </button>
         </div>
       </header>
 
