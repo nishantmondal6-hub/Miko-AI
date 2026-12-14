@@ -369,40 +369,49 @@ function App() {
     <main className="app">
       <header className="topbar">
         <div className="brand" aria-label="Miko AI">
-          <span className="brand-mark" aria-hidden="true">✦</span>
-          <span className="brand-name">miko<span>ai</span></span>
+          <span className="brand-mark" aria-hidden="true"><span /><span /></span>
+          <div>
+            <span className="brand-name">miko</span>
+            <span className="brand-tag">AI companion</span>
+          </div>
         </div>
-        <div className="online">
-          <span className="online-dot" />
-          <span>Here for you</span>
+        <div className="topbar-actions">
+          <span className="session-status"><i /> Live session</span>
+          <button
+            className="icon-button"
+            type="button"
+            aria-label="Clear conversation"
+            title="Clear conversation"
+            onClick={() => setMessages([])}
+          >
+            <span aria-hidden="true">↺</span>
+          </button>
         </div>
       </header>
 
-      <section className="welcome">
-        <div>
-          <p className="eyebrow">A LITTLE HELP, RIGHT WHEN YOU NEED IT</p>
-          <h1>Good things start with a conversation.</h1>
-          <p>Ask a question, share an idea, or just say hello. Miko is listening.</p>
-        </div>
-        <span className="welcome-note"><span aria-hidden="true">✧</span> Your personal AI companion</span>
-      </section>
       <section className="workspace-grid" aria-label="Chat with Miko">
         <aside className="companion-card">
-          <div className="card-kicker"><span className="sparkle">✦</span> YOUR COMPANION</div>
-          <div className="companion-orbit" aria-hidden="true">
+          <div className="companion-heading">
+            <div>
+              <p>YOUR COMPANION</p>
+              <h1>Miko</h1>
+            </div>
+            <span className="state-pill" aria-live="polite"><i />{mikoState === "idle" ? "Ready" : mikoState}</span>
+          </div>
+
+          <div className="companion-orbit" aria-label="Miko is animated">
             <span className="orbit orbit-one" />
             <span className="orbit orbit-two" />
             <MikoFace state={mikoState} mood={mikoMood} />
           </div>
-          <div className="companion-info">
-            <h2>Miko</h2>
-            <p className="robot-status" aria-live="polite">
-              {mikoState === "idle" && "Ready whenever you are"}
-              {mikoState === "listening" && "Listening to you..."}
-              {mikoState === "thinking" && "Thinking it through..."}
-              {mikoState === "speaking" && "Speaking with you..."}
-            </p>
-          </div>
+
+          <p className="robot-status" aria-live="polite">
+            {mikoState === "idle" && "Here whenever you need me"}
+            {mikoState === "listening" && "I’m listening closely"}
+            {mikoState === "thinking" && "Putting a thought together"}
+            {mikoState === "speaking" && "Sharing an answer"}
+          </p>
+
           <div className="controls">
             <button
               className={`speak-button${mikoState === "listening" ? " is-listening" : ""}`}
@@ -410,109 +419,96 @@ function App() {
               type="button"
               aria-pressed={mikoState === "listening"}
             >
-              <span className="button-icon" aria-hidden="true">
-                {mikoState === "listening" ? "■" : "◉"}
-              </span>
+              <span className="button-icon" aria-hidden="true">{mikoState === "listening" ? "■" : "◉"}</span>
               {mikoState === "listening" ? "Stop listening" : "Talk to Miko"}
             </button>
             <button
-              className="mute-button"
+              className={`mute-button${isMuted ? " is-muted" : ""}`}
               onClick={() => {
                 if (!isMuted) {
                   window.speechSynthesis.cancel();
-                  if (mikoState === "speaking") {
-                    setMikoState("idle");
-                  }
+                  if (mikoState === "speaking") setMikoState("idle");
                 }
                 setIsMuted(!isMuted);
               }}
               type="button"
               aria-pressed={isMuted}
+              aria-label={isMuted ? "Turn sound on" : "Turn sound off"}
             >
-              <span aria-hidden="true">{isMuted ? "◌" : "♫"}</span>
-              {isMuted ? "Sound off" : "Sound on"}
+              <span aria-hidden="true">{isMuted ? "×" : "♪"}</span>
             </button>
           </div>
-          <p className="companion-footnote"><span className="online-dot" /> Always happy to help</p>
         </aside>
 
         <section className="chat-panel" aria-label="Conversation">
           <header className="chat-header">
-            <div className="chat-avatar" aria-hidden="true">✦</div>
             <div>
-              <h2>Your conversation</h2>
-              <p>A private space to think out loud</p>
+              <p>CONVERSATION</p>
+              <h2>{messages.length === 0 ? "New chat" : "Chat with Miko"}</h2>
             </div>
-            <span className="chat-header-status"><span className="online-dot" /> Online</span>
+            <span className="chat-header-status"><i /> Online</span>
           </header>
 
           <div className={`chat-messages${messages.length === 0 ? " is-empty" : ""}`} aria-live="polite">
             {messages.length === 0 ? (
               <div className="empty-state">
-                <div className="empty-icon" aria-hidden="true">✧</div>
-                <h3>What’s on your mind?</h3>
-                <p>Start anywhere. I can help you make sense of an idea, plan your day, or find the right words.</p>
+                <span className="empty-index">01</span>
+                <p className="empty-kicker">START A CONVERSATION</p>
+                <h3>What would you like to explore?</h3>
+                <p className="empty-copy">Ask for a plan, turn an idea into words, or open something on the web.</p>
                 <div className="suggestion-list" aria-label="Conversation starters">
-                  {["Help me plan my day", "Write a quick message", "Find something online"].map((suggestion) => (
-                    <button
-                      className="suggestion-chip"
-                      key={suggestion}
-                      onClick={() => setMessage(suggestion)}
-                      type="button"
-                    >
-                      {suggestion}<span aria-hidden="true">↗</span>
+                  {[
+                    ["Plan", "Plan my day"],
+                    ["Write", "Draft a quick message"],
+                    ["Explore", "Find something online"],
+                  ].map(([label, suggestion]) => (
+                    <button className="suggestion-chip" key={suggestion} onClick={() => setMessage(suggestion)} type="button">
+                      <span className="suggestion-label">{label}</span>
+                      <span className="suggestion-text">{suggestion}</span>
+                      <span className="suggestion-arrow" aria-hidden="true">↗</span>
                     </button>
                   ))}
                 </div>
               </div>
             ) : (
               messages.map((msg, index) => (
-                <div
-                  className={`message ${msg.sender === "user" ? "user-message" : "miko-message"}`}
-                  key={index}
-                >
-                  <span>{msg.sender === "user" ? "YOU" : "MIKO"}</span>
+                <div className={`message ${msg.sender === "user" ? "user-message" : "miko-message"}`} key={index}>
+                  <span className="message-author">{msg.sender === "user" ? "YOU" : "MIKO"}</span>
                   <p>{msg.text}</p>
                 </div>
               ))
             )}
             {mikoState === "thinking" && (
-              <div className="thinking-indicator" role="status">
-                <span /><span /><span /> Miko is thinking
-              </div>
+              <div className="thinking-indicator" role="status"><span /><span /><span /> Miko is thinking</div>
             )}
             <div ref={messagesEndRef} />
           </div>
 
-          <form className="chat-input-area" onSubmit={handleSendMessage}>
-            <button
-              className={`composer-mic${mikoState === "listening" ? " is-listening" : ""}`}
-              onClick={toggleListening}
-              type="button"
-              aria-label={mikoState === "listening" ? "Stop voice input" : "Start voice input"}
-            >
-              {mikoState === "listening" ? "■" : "◉"}
-            </button>
-            <input
-              type="text"
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Message Miko…"
-              aria-label="Message Miko"
-            />
-            <button
-              type="submit"
-              className="send-button"
-              disabled={!message.trim() || mikoState === "thinking"}
-              aria-label="Send message"
-            >
-              <span aria-hidden="true">↑</span>
-            </button>
-          </form>
-          <p className="chat-hint">Miko can make mistakes. Trust your judgment.</p>
+          <div className="composer-wrap">
+            <form className="chat-input-area" onSubmit={handleSendMessage}>
+              <button
+                className={`composer-mic${mikoState === "listening" ? " is-listening" : ""}`}
+                onClick={toggleListening}
+                type="button"
+                aria-label={mikoState === "listening" ? "Stop voice input" : "Start voice input"}
+              >
+                {mikoState === "listening" ? "■" : "◉"}
+              </button>
+              <input
+                type="text"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Write a message..."
+                aria-label="Message Miko"
+              />
+              <button type="submit" className="send-button" disabled={!message.trim() || mikoState === "thinking"} aria-label="Send message">
+                <span aria-hidden="true">↑</span>
+              </button>
+            </form>
+            <p className="chat-hint">Miko can make mistakes — verify important information.</p>
+          </div>
         </section>
       </section>
-      <footer>Made with curiosity <span aria-hidden="true">✦</span></footer>
     </main>
   );
 }
