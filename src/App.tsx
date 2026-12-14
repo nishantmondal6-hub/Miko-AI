@@ -16,15 +16,16 @@ type SpeechRecognitionEvent = {
   results: ArrayLike<ArrayLike<SpeechRecognitionEvent>>;
 };
 
-type MikoSpeechAlternate = {
+type MikoSpeechAlternative = {
   transcript: string;
 };
 
-type MikoSpeechResult = ArrayLike<MikoSpeechAlternate>;
+type MikoSpeechResult = ArrayLike<MikoSpeechAlternative>;
 
 type MikoSpeechEvent = {
   results: ArrayLike<MikoSpeechResult>;
 };
+
 
 type SpeechRecognitionInstance = {
   lang: string;
@@ -350,14 +351,14 @@ function App() {
          
           <div>
             <span className="brand-name">miko</span>
-           
+            
           </div>
         </div>
       </header>
 
       <section className="workspace-grid" aria-label="Chat with Miko">
-        <section className="chat-panel" aria-label="Conversation"></section>
-        
+        <aside className="companion-card">
+          
           <div className="miko-container">
             <MikoFace state={mikoState} mood={mikoMood} />
           </div>
@@ -403,12 +404,12 @@ function App() {
             </button>
           </div>
         </aside>
+        <section className="chat-panel" aria-label="Conversation">
 
         
-          <aside className="companion-card"></aside>
           <header className="chat-header">
             <div>
-              
+
               <h2>
                 {messages.length === 0
                   ? "New chat"
@@ -490,7 +491,8 @@ function App() {
             </p>
           </div>
         </section>
-      </section>
+        </section>
+     
     </main>
   );
 }

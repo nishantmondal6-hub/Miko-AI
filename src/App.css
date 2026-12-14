@@ -81,15 +81,16 @@
   grid-template-columns: minmax(0, 1fr) 300px;
   gap: 0;
   padding-top: 24px;
-  direction: ltr;
+
 }
 
 .companion-card,
 .chat-panel {
   border: 1px solid #dddddd;
   border-radius: 18px;
-  background: #f0eee8;
+  background: #e3edf7;
   box-shadow: none;
+  grid-area: companion;
 }
 
 
@@ -104,6 +105,7 @@
   background: #ffffff;
   border-radius: 0;
   border-right: none;
+  border: 1px solid #d5dce5;
 }
 
 .companion-card::after {
@@ -225,6 +227,8 @@
   background: #ffffff;
   border-radius: 0;
   padding: 20px;
+  grid-area: chat;
+  border: 1px solid #d5dce5;
 }
 
 .chat-header {
@@ -492,6 +496,7 @@ input:focus-visible {
   }
 
   .workspace-grid {
+    grid-template-areas: "chat companion";
     grid-template-columns: 300px minmax(0, 1fr);
   }
 }
