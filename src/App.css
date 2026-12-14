@@ -23,6 +23,7 @@ body {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+}
 
 
 .topbar {
@@ -91,8 +92,8 @@ body {
 
   text-shadow:
   0 1px 0 #3978c9,
-  0 2px 0 #2455a0,
-  0 4px 0 #172e68,
+  0 2px 0 #96b8ec,
+  0 4px 0 #8fa0cc,
   0 8px 18px rbga(0, 190, 255, 0.3),
   0 0 35px rbga(90, 130, 255, 0.35);
 
@@ -545,4 +546,3 @@ footer {
 }
 
 
-}
