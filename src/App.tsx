@@ -391,26 +391,14 @@ function App() {
 
       <section className="workspace-grid" aria-label="Chat with Miko">
         <aside className="companion-card">
-          <div className="companion-heading">
-            <div>
-              <p>YOUR COMPANION</p>
-              <h1>Miko</h1>
-            </div>
-            <span className="state-pill" aria-live="polite"><i />{mikoState === "idle" ? "Ready" : mikoState}</span>
-          </div>
 
           <div className="companion-orbit" aria-label="Miko is animated">
-            <span className="orbit orbit-one" />
-            <span className="orbit orbit-two" />
             <MikoFace state={mikoState} mood={mikoMood} />
-          </div>
+            </div>
+          
 
-          <p className="robot-status" aria-live="polite">
-            {mikoState === "idle" && "Here whenever you need me"}
-            {mikoState === "listening" && "I’m listening closely"}
-            {mikoState === "thinking" && "Putting a thought together"}
-            {mikoState === "speaking" && "Sharing an answer"}
-          </p>
+
+  
 
           <div className="controls">
             <button

@@ -325,14 +325,12 @@
 }
 
 .chat-messages.is-empty {
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: flex-start;
 }
 
-.empty-state {
-  width: min(660px, 92%);
-  position: relative;
-  text-align: left;
+.chat-messages.is-empty .empty-state {
+  display: none;
 }
 
 .empty-index {
