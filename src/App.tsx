@@ -13,7 +13,7 @@ type ChatResponse = {
 };
 
 type SpeechRecognitionEvent = {
-  results: ArrayLike<ArrayLike<SpeechRecognitionResult>>;
+  results: ArrayLike<ArrayLike<SpeechRecognitionEvent>>;
 };
 
 type MikoSpeechAlternate = {
@@ -350,7 +350,7 @@ function App() {
          
           <div>
             <span className="brand-name">miko</span>
-            <span className="brand-tag">AI companion</span>
+           
           </div>
         </div>
       </header>
@@ -406,7 +406,7 @@ function App() {
         <section className="chat-panel" aria-label="Conversation">
           <header className="chat-header">
             <div>
-              <p>CONVERSATION</p>
+              
               <h2>
                 {messages.length === 0
                   ? "New chat"
@@ -423,7 +423,6 @@ function App() {
           >
             {messages.length === 0 ? (
               <div className="empty-state">
-                <span className="empty-index">01</span>
                 <p className="empty-kicker">
                   START A CONVERSATION
                 </p>
