@@ -106,6 +106,7 @@
   border-radius: 0;
   border-right: none;
   border: 1px solid #d5dce5;
+  grid-area: companion;
 }
 
 .companion-card::after {
