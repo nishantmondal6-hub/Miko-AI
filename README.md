@@ -6,7 +6,8 @@ https://miko-ai-ivory.vercel.app/
 
 <h1>Miko AI Function:</h1>
 It is a cute mini AI companion AI assistant that can answer to your question.
-<img width="1280" height="868" alt="image" src="https://github.com/user-attachments/assets/06e5de2c-0ae7-4d70-8054-35b4a4cab1fc" />
+<img width="1280" height="864" alt="Screenshot 2026-12-15 144947" src="https://github.com/user-attachments/assets/96c63dc7-eec1-4677-970d-c3c237bfe4a2" />
+
 
 It has:
 1. A lot of animations
