@@ -6,7 +6,7 @@ import type { MouseEvent } from "react";
 
 
 type MikoState = "idle" | "listening" | "thinking" | "speaking";
-type MikoMood = "idle" | "happy" | "curious" | "sleepy" |"surprised";
+type MikoMood = "idle" | "happy" | "curious" | "sleepy" | "surprised";
 
 
 
@@ -33,7 +33,7 @@ export default function MikoFace({ state, mood = "idle" }: MikoFaceProps) {
 
         return () => clearTimeout(timer);
 
-    },[]);
+    }, []);
 
     useEffect(() => {
         let blinkTimer: ReturnType<typeof setTimeout>;

@@ -111,17 +111,6 @@
   grid-area: companion;
 }
 
-.companion-card::after {
-  position: absolute;
-  right: -80px;
-  bottom: -100px;
-  width: 260px;
-  height: 260px;
-  border: 1px solid rgba(125, 107, 225, 0.12);
-  border-radius: 50%;
-  content: "";
-  display: none;
-}
 
 
 
@@ -240,10 +229,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 28px;
+  padding: 0 28px 12px;
   align-items: center;
   border-bottom: 1px solid #eeeeee;
-  padding-bottom: 12px;
 }
 
 .chat-header h2 {
@@ -276,9 +264,6 @@
   display: none;
 }
 
-.companion-card::before {
-  display: none !important;
-}
 
 
 footer {
