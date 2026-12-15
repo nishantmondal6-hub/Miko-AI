@@ -99,7 +99,7 @@ export default function MikoFace({ state, mood = "idle" }: MikoFaceProps) {
             onMouseLeave={resetEyes}
             >
 
-                <div className="miko-screen">
+                <div className="miko-features">
 
                     <div className="miko-eyes">
 
@@ -150,13 +150,10 @@ export default function MikoFace({ state, mood = "idle" }: MikoFaceProps) {
 
                     
         
-                <div className="miko-ear left" />
-                <div className="miko-ear right" />
+                
             </div>
 
-            <div className="miko-neck" >
-            <div className="miko-core">M</div>
-            </div>
+    
 
 
         </div>

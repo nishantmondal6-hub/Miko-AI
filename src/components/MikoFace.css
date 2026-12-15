@@ -1,12 +1,12 @@
 .miko-face {
     position: relative;
     width: 280px;
-    height: 340px;
+    height: 230px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    animation: mikoFloat 3s ease-in-out infinite,
+    animation: mikoFloat 4s ease-in-out infinite,
                mikoMaterialize 1.5s ease-out-both;
                
 }
@@ -14,16 +14,16 @@
 .miko-head {
 
     position: relative;
-    width: 230px;
-    height: 175px;
-    background: linear-gradient(145deg, #ffffff, #c9d8f5);
+    width: 210px;
+    height: 165px;
+    background: #e7dcfa;
     box-sizing: border-box;
-    border: 5px solid #8daaff;
-    border-radius: 45% 45% 40% 40%;
+    border: 1px solid rgba(157, 130, 207, 0.25);
+    border-radius: 38% 62% 58% 42% / 45% 52% 48% 55%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: inset 0 0 20px #102c75;
+    box-shadow: 0 5px 16px rgba(91, 71, 127, 0.10);
     transition: box-shadow 0.4s ease;
 
 
@@ -36,27 +36,27 @@
     height: 75px;
     box-sizing: border-box;
     flex-shrink: 0;
-    background: #05091d;
-    border-radius: 38%;
+    background: transparent;
+    border-radius: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    box-shadow: inset 0 0 20px #102c75;
+    box-shadow: none;
 }
 
 .miko-eyes {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 38px;
+    gap: 22px;
 
 }
 
 .miko-eye-track {
-   width: 32px;
-   height: 42px;
+   width: 28px;
+   height: 36px;
    flex: 0 0 32px;
    transition: transform 0.18s ease-out;
    will-change: transform;
@@ -66,11 +66,11 @@
 
 
 .miko-eye {
-    width: 32px;
-    height: 42px;
-    border-radius: 50%;
-    background: #00d9ff;
-    box-shadow: 0 0 18px #00d9ff;
+    width: 28px;
+    height: 36px;
+    border-radius: 45% 55% 48% 52%;
+    background: #5b477f;
+    box-shadow: 0 0 6px rgba(139, 109, 233, 0.18);
     animation: mikoBlink 12s infinite;
     overflow: hidden;
     transform-origin: center;
@@ -84,23 +84,22 @@
 }
 
 .miko-pupil {
-    width: 10px;
-    height: 10px;
-    background: white;
+    width: 8px;
+    height: 8px;
+    background:  #f5efff;
     border-Radius: 50%;
     margin: 8px auto;
     transition: transform 0.15s ease-out;
-    
-
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
 
 }
 
 .miko-mouth {
-    width: 30px;
-    height: 9px;
-    border-radius: 50%;
-    background: #00d9ff;
-    box-shadow: 0 0 12px #00d9ff;
+    width: 22px;
+    height: 7px;
+    border-radius: 50% 50% 45% 45%;
+    background: #5b477f;
+    box-shadow: none;
     transition:
     width 0.4s ease,
     height 0.4s ease,
@@ -139,25 +138,17 @@
 }
 
 @keyframes mikoWakeGlow {
-   0% {
-      box-shadow: inset 0 0 20px #102c75;
-     
-      
-   }
+    0% {
+        box-shadow: 0 8px 22px rgba(120, 92, 180, 0.12);
+    }
 
-   60% {
-      box-shadow:
-      0 0 35px #00eaff,
-      0 0 65px #00d9ff99,
-      inset 0 0 25px #102c75;
+    60% {
+        box-shadow: 0 12px 28px rgba(177, 154, 232, 0.28);
+    }
 
-
-   }
-
-   100% {
-      box-shadow: inset 0 0 20px #102c75;
-   
-   }
+    100% {
+        box-shadow: 0 8px 22px rgba(120, 92, 180, 0.12);
+    }
 }
 
 .miko-face.speaking .miko-mouth {
@@ -165,9 +156,9 @@
     height: 18px;
     border-radius: 45%;
     animation: mikoTalk 0.22s ease-in-out infinite alternate;
-    box-shadow: 0 0 12px #00d9ff,
-                0 0 25px #00d9ff88;
+    box-shadow: 0 0 8px rgba(139, 109, 233, 0.2);
 }
+
 .miko-face.speaking .miko-head {
    animation: mikoSpeakingHead 1.4s ease-in-out infinite;
 
@@ -190,20 +181,10 @@
 
 
  .miko-face.listening .miko-head {
-    box-shadow:
-    0 0 35px #00eaff,
-    0 0 80px #00d9ff99;
+    box-shadow: 0 10px 26px rgba(139, 109, 233, 0.22);
  }
 
- .miko-ear {
-    position: absolute;
-    width: 18px;
-    height: 65px;
-    top: 55px;
-    background: linear-gradient(#7d9dff, #354b9c);
-    border: 3px solid #a9c5ff;
-    border-radius: 12px;
- }
+
 
  .miko-ear.left {
     left: -19px;
@@ -215,35 +196,8 @@
 
  }
 
- .miko-neck {
-    position: relative;
-    width: 135px;
-    height: 100px;
-    flex-shrink: 0;
-    margin-top: -8px;
-    background: linear-gradient(145deg, #f5f8ff, #9eb5ed);
-    border: 4px solid #829eff;
-    border-radius: 35% 35% 45% 45%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 12px 25px #527bff88;
 
- }
 
- .miko-core {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: #071633;
-    color: #00d9ff;
-    font-size: 24px;
-    font-weight: bold;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 0 18px #00d9ff;
-
- }
 
  .miko-shadow {
     width:150px;
@@ -256,12 +210,8 @@
  }
 
  .miko-face.thinking .miko-head {
-   box-shadow:
-   0 0 25px #9b6bff,
-   0 0 60px #8b5cf688,
-   inset 0 0 20px #102c75;
-   animation: thinkingGlow 1.8s ease-in-out infinite alternate,
-              mikoThinkingHead 2.5s ease-in-out infinite;
+   box-shadow: 0 10px 26px rgba(139, 109, 233, 0.2);
+   animation: mikoThinkingHead 2.5s ease-in-out infinite;
 
 
  }
@@ -299,7 +249,7 @@
 }
 
 .miko-face.mood-happy .miko-eye { 
-   box-shadow: 0 0 25px #00ffae;
+   box-shadow: 0 0 8px rgba(139, 109, 233, 0.2);
 
 }
 
@@ -355,9 +305,14 @@
 
 
  @keyframes mikoFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
- }
+        0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(0.5deg);
+    }
+}
 
  @keyframes mikoBlink {
     0%, 44%, 48%, 100% {
@@ -410,7 +365,7 @@
  }
 
  @keyframes thinkingMouth {
-   0%, 100% { transfrom: scaleX(1); }
+   0%, 100% { transform: scaleX(1); }
    50% { transform: scaleX(0.7); }
 
  }
@@ -423,13 +378,13 @@
    }
 
    60% {
-      opacity: 0.7,;
+      opacity: 0.7;
       filter: blur(0) brightness(1);
 
    }
  }
 
- .miko-face.thinking ,miko-head {
+ .miko-face.thinking .miko-head {
    animation: mikoThinkingHead 2.5s ease-in-out infinite;
 
  }
